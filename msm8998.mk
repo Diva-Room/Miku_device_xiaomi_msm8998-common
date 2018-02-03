@@ -343,8 +343,7 @@ PRODUCT_PACKAGES += \
 # Power
 PRODUCT_PACKAGES += \
     android.hardware.power@1.3.vendor \
-    android.hardware.power-service-qti \
-    vendor.qti.hardware.perf@1.0.vendor
+    android.hardware.power-service-qti
 
 # Protobuf
 PRODUCT_PACKAGES += \
