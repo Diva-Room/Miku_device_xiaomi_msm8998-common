@@ -489,9 +489,6 @@ vendor/firmware/ipa_fws.b04
 vendor/firmware/ipa_fws.elf
 vendor/firmware/ipa_fws.mdt
 
-# IRQ balance - from Zebra
-vendor/bin/msm_irqbalance|43c4f34f3c98556903f9cef3493c2e52fa3b792c
-
 # Keystore - from Zebra
 vendor/lib64/hw/keystore.sdm660.so:vendor/lib64/hw/keystore.msm8998.so;FIX_SONAME|919057c8178837f8ae563056ee4bb326f84cd67e|baf2958b2dbbd713ae0455f42679dc901fb5a3c8
 
