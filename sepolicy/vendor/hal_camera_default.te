@@ -5,3 +5,5 @@ allow hal_camera_default system_file:file r_file_perms;
 hal_client_domain(hal_camera_default, hal_graphics_allocator)
 
 dontaudit hal_camera_default system_prop:file r_file_perms;
+
+allow hal_camera_default sysfs_kgsl:file r_file_perms;
