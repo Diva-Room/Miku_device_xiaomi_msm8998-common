@@ -43,6 +43,7 @@ BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 BOARD_KERNEL_PAGESIZE := 4096
 TARGET_KERNEL_CONFIG := vendor/xiaomi/mi8998_defconfig
 TARGET_KERNEL_SOURCE := kernel/xiaomi/msm8998
+TARGET_KERNEL_VERSION := 4.19
 TARGET_WITH_KERNEL_SU := true
 
 BOARD_KERNEL_CMDLINE := androidboot.console=ttyMSM0 androidboot.hardware=qcom
