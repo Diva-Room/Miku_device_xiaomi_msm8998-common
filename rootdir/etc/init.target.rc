@@ -135,7 +135,6 @@ on fs
     mkdir /mnt/vendor/persist/audio 0755 system system
     mkdir /mnt/vendor/persist/bluetooth 0770 bluetooth bluetooth
     mkdir /mnt/vendor/persist/data 0700 system system
-    mkdir /mnt/vendor/persist/hvdcp_opti 0770 root system
     mkdir /mnt/vendor/persist/time 0770 system system
     mkdir /mnt/vendor/persist/wlan_bt 0770 system system
     write /sys/class/remoteproc/remoteproc1/state start
@@ -243,7 +242,6 @@ on charger
     # Enable UFS powersaving
     write /sys/devices/platform/soc@0/1da4000.ufshc/clkgate_enable 1
 
-    start vendor.hvdcp_opti
     start vendor.thermal-engine
     start vendor.qcom-post-boot
     start vendor.power_off_alarm
@@ -277,9 +275,3 @@ service vendor.adsprpcd /vendor/bin/adsprpcd
 
 service vendor.pd_mapper /system/vendor/bin/pd-mapper
     class core
-
-service vendor.hvdcp_opti /vendor/bin/hvdcp_opti
-    class main
-    user root
-    group system wakelock
-    task_profiles ServiceCapacityLow

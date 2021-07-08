@@ -226,9 +226,6 @@ vendor/lib/libmmcamera_isp_sub_module.so
 # Camera OIS
 vendor/lib/libois_bu63164.so
 
-# Charger - from Zebra
-vendor/bin/hvdcp_opti|7b5ef847d9ad1941383db8d51dd857f52969c4ad
-
 # IWLAN - from Zebra
 vendor/app/IWlanService/IWlanService.apk|d6941b95560384ccdbf47cf66c952a9d6c7e2752
 vendor/lib64/vendor.qti.hardware.data.iwlan@1.0.so|ca610f1b2a6b2cdecef1afce44e3ccc63fcc5a00
