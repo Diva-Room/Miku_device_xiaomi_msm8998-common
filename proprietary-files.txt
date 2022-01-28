@@ -583,7 +583,7 @@ vendor/lib64/libconfigdb.so|144d7a9814b253aa2ef7be407120ce460a1dbc72
 vendor/lib64/libpdnotifier.so|ca978f7361884dfd9fad5153f921319bf33f0b87
 
 # Radio - IMS - from Xiaomi 13 Pro (OS3.0.312.0.WMBCNXM)
-system_ext/lib64/lib-imsvideocodec.so|79a05c06795fc750d0e022b790ecaca78a97ace5
+system_ext/lib64/lib-imsvideocodec.so|79a05c06795fc750d0e022b790ecaca78a97ace5|06ea42b8e7a5c7a3563effbe213b1afbf03239ab
 
 # Radio - from Zebra
 system_ext/app/QtiTelephonyService/QtiTelephonyService.apk|5c3613862fe143fe5ecd5ac5d017a85c8d755b31|ae5447444e1b377a67461889a29430fe61676fd9

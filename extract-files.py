@@ -300,6 +300,8 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(' vendor_ssgtzd', ''),
     'vendor/etc/izat_process.conf': blob_fixup()
         .call(_sanitize_izat_groups),
+    'system_ext/lib64/lib-imsvideocodec.so': blob_fixup()
+        .add_needed('libgui_shim.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
