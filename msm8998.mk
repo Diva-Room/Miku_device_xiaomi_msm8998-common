@@ -174,8 +174,8 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey
 
-# Fastbootd
-TARGET_DISABLE_FASTBOOTD := true
+# Dynamic Partitions
+PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
 # Filesystem
 PRODUCT_PACKAGES += \
