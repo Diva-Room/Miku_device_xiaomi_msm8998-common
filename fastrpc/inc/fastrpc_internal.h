@@ -43,6 +43,7 @@
 #define FASTRPC_IOCTL_MMAP				_IOWR('R', 6, struct fastrpc_ioctl_mmap)
 #define FASTRPC_IOCTL_MUNMAP			_IOWR('R', 7, struct fastrpc_ioctl_munmap)
 #define FASTRPC_IOCTL_INIT_ATTACH_SNS		_IO('R', 8)
+#define FASTRPC_IOCTL_INIT_CREATE_STATIC	_IOWR('R', 9, struct fastrpc_init_create_static)
 
 
 #define DEVICE_NAME "adsprpc-smd"
@@ -100,6 +101,12 @@ struct fastrpc_init_create {
 	__u32 attrs;
 	__u32 siglen;
 	__u64 file;	/* pointer to elf file */
+};
+
+struct fastrpc_init_create_static {
+	__u32 namelen;	/* length of pd process name */
+	__u32 memlen;
+	__u64 name;	/* pd process name */
 };
 
 #define FASTRPC_ATTR_DEBUG_PROCESS (1)
