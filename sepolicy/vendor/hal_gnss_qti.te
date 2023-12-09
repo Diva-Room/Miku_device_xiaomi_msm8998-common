@@ -1,1 +1,2 @@
 dontaudit hal_gnss_qti diag_device:chr_file rw_file_perms;
+get_prop(hal_gnss_qti, xtra_control_prop)
