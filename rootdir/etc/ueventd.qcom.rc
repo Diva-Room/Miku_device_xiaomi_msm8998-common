@@ -69,6 +69,12 @@ firmware_directories /vendor/firmware_mnt/image/ /vendor/bt_firmware/image/ /ven
 /dev/jpeg0                0660   system     camera
 /dev/adsprpc-smd          0664   system     system
 /dev/adsprpc-smd-secure   0644   system     system
+/dev/fastrpc-adsp         0666   system     system
+/dev/fastrpc-adsp-secure  0644   system     system
+/dev/fastrpc-cdsp         0666   system     system
+/dev/fastrpc-cdsp-secure  0644   system     system
+/dev/fastrpc-sdsp         0666   system     system
+/dev/fastrpc-sdsp-secure  0644   system     system
 /dev/sdsprpc-smd          0660   system     system
 
 # Permissions for audio
