@@ -4,7 +4,6 @@ allow rild tombstone_data_file:file rw_file_perms;
 
 allow rild vendor_file:file ioctl;
 
-binder_call(rild, qtidataservices_app)
 add_hwservice(rild, hal_lineage_backend_radio_config_hwservice)
 get_prop(rild, vendor_pd_locater_dbg_prop)
 
