@@ -96,13 +96,9 @@ function blob_fixup() {
             "${PATCHELF}" --remove-needed "libandroid.so" "${2}"
             "${PATCHELF_0_17_2}" --replace-needed "libstdc++.so" "libstdc++_vendor.so" "${2}"
             ;;
-        vendor/lib64/libQmiservices.so)
-            sed -i 's|libqmiservices.so|libQmiservices.so|g' "${2}"
-            ;;
         vendor/lib64/libril-qc-hal-qmi.so)
             for v in 1.{0..2}; do
                 sed -i "s|android.hardware.radio.config@${v}.so|android.hardware.radio.c_shim@${v}.so|g" "${2}"
-                sed -i 's|libqmiservices.so|libQmiservices.so|g' "${2}"
             done
             ;;
         vendor/lib64/libdlbdsservice.so)
