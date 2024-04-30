@@ -117,6 +117,12 @@ function blob_fixup() {
         vendor/lib64/vendor.xiaomi.hardware.mlipay@1.0.so|vendor/lib64/vendor.xiaomi.hardware.mlipay@1.1.so)
             grep -q libhidlbase_shim.so "${2}" || "${PATCHELF}" --add-needed "libhidlbase_shim.so" "${2}"
             ;;
+        vendor/lib64/hw/keystore.msm8998.so)
+            sed -i "s|keystore.msm8953.so|keystore.msm8998.so|g" "${2}"
+            ;;
+        vendor/lib64/hw/gatekeeper.msm8998.so)
+            sed -i "s|gatekeeper.msm8953.so|gatekeeper.msm8998.so|g" "${2}"
+            ;;
     esac
 }
 
