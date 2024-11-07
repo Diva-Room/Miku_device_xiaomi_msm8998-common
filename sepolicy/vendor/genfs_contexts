@@ -124,6 +124,10 @@ genfscon sysfs /devices/platform/gpio-keys/wakeup                               
 genfscon sysfs /devices/platform/soc@0/c179000.i2c/i2c-11/11-0020/synaptics_force.0/wakeup                                                    u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc@0/c17a000.i2c/i2c-12/12-0028/wakeup                                                                      u:object_r:sysfs_wakeup:s0
 
+# Thermal
+genfscon sysfs /devices/virtual/powercap                                                                                                     u:object_r:sysfs_thermal:s0
+genfscon sysfs /class/powercap                                                                                                               u:object_r:sysfs_thermal:s0
+
 # Mainline soc@0 MSM8998 sysfs contexts
 genfscon sysfs /devices/platform/soc@0/1da4000.ufshc/host0/target0:0:0/0:0:0:0/block/sda/mq/0/nr_tags                                       u:object_r:sysfs_mmc_host:s0
 genfscon sysfs /devices/platform/soc@0/1da4000.ufshc/host0/target0:0:0/0:0:0:0/block/sda/queue/discard_max_bytes                            u:object_r:sysfs_mmc_host:s0
