@@ -127,6 +127,7 @@ PRODUCT_COPY_FILES += \
 
 # Bluetooth
 PRODUCT_PACKAGES += \
+    android.hardware.bluetooth-service.default \
     android.hardware.bluetooth.audio-impl \
     audio.bluetooth.default
 
