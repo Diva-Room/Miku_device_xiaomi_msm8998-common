@@ -712,9 +712,8 @@ vendor/lib64/vendor.qti.ims.rcsconfig@2.1.so|f2e30c6693a33f3cd3d836dd1195a501e23
 
 # Sensors
 vendor/lib/libsns_low_lat_stream_stub.so
-vendor/lib/sensors.ssc.so
 vendor/lib64/libsns_low_lat_stream_stub.so
-vendor/lib64/sensors.ssc.so
+vendor/lib64/sensors.ssc.so:vendor/lib64/hw/sensors.msm8998.so;FIX_SONAME
 
 # Sensors - from Zebra
 vendor/bin/sensors.qti|0c40fc366bc4438d331985d9cbc438411152f317

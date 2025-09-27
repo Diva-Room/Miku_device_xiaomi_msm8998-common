@@ -68,7 +68,6 @@ lib_fixups: lib_fixups_user_type = {
     ): lib_fixup_remove,
 }
 
-
 _ion_legacy_symbol_map = {
     'open': 'ion_legacy_open',
     '__open_2': 'ion_legacy_open_2',
@@ -236,6 +235,7 @@ blob_fixups: blob_fixups_user_type = {
     (
         'vendor/lib/libgpustats.so',
         'vendor/lib64/libgpustats.so',
+        'vendor/lib64/hw/sensors.msm8998.so',
         'vendor/lib/libvpplibrary.so',
         'vendor/lib/libjpegdmahw.so',
         'vendor/lib/libjpegehw.so',
