@@ -2,7 +2,9 @@
   "Nodes": [
     {
       "Name": "CPULittleClusterMaxFreq",
-      "Path": "/sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq",
+      "Paths": [
+        "/sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq"
+      ],
       "Values": [
         "1824000",
         "1555200",
@@ -14,7 +16,9 @@
     },
     {
       "Name": "CPULittleClusterMinFreq",
-      "Path": "/sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq",
+      "Paths": [
+        "/sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq"
+      ],
       "Values": [
         "1824000",
         "1555200",
@@ -26,7 +30,9 @@
     },
     {
       "Name": "CPUBigClusterMaxFreq",
-      "Path": "/sys/devices/system/cpu/cpu4/cpufreq/scaling_max_freq",
+      "Paths": [
+        "/sys/devices/system/cpu/cpu4/cpufreq/scaling_max_freq"
+      ],
       "Values": [
         "2323200",
         "1958400",
@@ -39,7 +45,9 @@
     },
     {
       "Name": "CPUBigClusterMinFreq",
-      "Path": "/sys/devices/system/cpu/cpu4/cpufreq/scaling_min_freq",
+      "Paths": [
+        "/sys/devices/system/cpu/cpu4/cpufreq/scaling_min_freq"
+      ],
       "Values": [
         "2323200",
         "1574400",
@@ -52,7 +60,9 @@
     },
     {
       "Name": "CPULittleClusterDownRateLimitUs",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us",
+      "Paths": [
+        "/sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us"
+      ],
       "Values": [
         "5000",
         "500",
@@ -63,7 +73,9 @@
     },
     {
       "Name": "CPUBigClusterDownRateLimitUs",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy4/schedutil/down_rate_limit_us",
+      "Paths": [
+        "/sys/devices/system/cpu/cpufreq/policy4/schedutil/down_rate_limit_us"
+      ],
       "Values": [
         "20000",
         "500",
@@ -74,7 +86,9 @@
     },
     {
       "Name": "UclampTAMin",
-      "Path": "/dev/cpuctl/top-app/cpu.uclamp.min",
+      "Paths": [
+        "/dev/cpuctl/top-app/cpu.uclamp.min"
+      ],
       "Values": [
         "0",
         "78",
@@ -85,7 +99,9 @@
     },
     {
       "Name": "UclampTALatency",
-      "Path": "/dev/cpuctl/top-app/cpu.uclamp.latency_sensitive",
+      "Paths": [
+        "/dev/cpuctl/top-app/cpu.uclamp.latency_sensitive"
+      ],
       "Values": [
         "0",
         "1"
@@ -95,7 +111,9 @@
     },
     {
       "Name": "UclampFgMin",
-      "Path": "/dev/cpuctl/foreground/cpu.uclamp.min",
+      "Paths": [
+        "/dev/cpuctl/foreground/cpu.uclamp.min"
+      ],
       "Values": [
         "0",
         "50",
@@ -106,7 +124,9 @@
     },
     {
       "Name": "UclampFgWinMin",
-      "Path": "/dev/cpuctl/foreground_window/cpu.uclamp.min",
+      "Paths": [
+        "/dev/cpuctl/foreground_window/cpu.uclamp.min"
+      ],
       "Values": [
         "0",
         "25",
@@ -117,7 +137,9 @@
     },
     {
       "Name": "UclampSysMin",
-      "Path": "/dev/cpuctl/system/cpu.uclamp.min",
+      "Paths": [
+        "/dev/cpuctl/system/cpu.uclamp.min"
+      ],
       "Values": [
         "0",
         "30",
@@ -128,7 +150,9 @@
     },
     {
       "Name": "UclampCDMin",
-      "Path": "/dev/cpuctl/camera-daemon/cpu.uclamp.min",
+      "Paths": [
+        "/dev/cpuctl/camera-daemon/cpu.uclamp.min"
+      ],
       "Values": [
         "0",
         "100"
@@ -138,7 +162,9 @@
     },
     {
       "Name": "UclampNnapiMin",
-      "Path": "/dev/cpuctl/nnapi-hal/cpu.uclamp.min",
+      "Paths": [
+        "/dev/cpuctl/nnapi-hal/cpu.uclamp.min"
+      ],
       "Values": [
           "0",
           "80"
@@ -148,7 +174,9 @@
     },
     {
       "Name": "UclampDex2oatMax",
-      "Path": "/dev/cpuctl/dex2oat/cpu.uclamp.max",
+      "Paths": [
+        "/dev/cpuctl/dex2oat/cpu.uclamp.max"
+      ],
       "Values": [
         "60",
         "max"
@@ -158,7 +186,9 @@
     },
     {
       "Name": "UclampBgMax",
-      "Path": "/dev/cpuctl/background/cpu.uclamp.max",
+      "Paths": [
+        "/dev/cpuctl/background/cpu.uclamp.max"
+      ],
       "Values": [
         "30",
         "60"
@@ -168,7 +198,9 @@
     },
     {
       "Name": "GPUMaxFreq",
-      "Path": "/sys/class/kgsl/kgsl-3d0/devfreq/max_freq",
+      "Paths": [
+        "/sys/class/kgsl/kgsl-3d0/devfreq/max_freq"
+      ],
       "Values": [
         "342000000",
         "414000000",
@@ -179,7 +211,9 @@
     },
     {
       "Name": "GPUMinFreq",
-      "Path": "/sys/class/kgsl/kgsl-3d0/devfreq/min_freq",
+      "Paths": [
+        "/sys/class/kgsl/kgsl-3d0/devfreq/min_freq"
+      ],
       "Values": [
         "515000000",
         "414000000",
@@ -189,7 +223,9 @@
     },
     {
       "Name": "GPUForceRailOn",
-      "Path": "/sys/class/kgsl/kgsl-3d0/force_rail_on",
+      "Paths": [
+        "/sys/class/kgsl/kgsl-3d0/force_rail_on"
+      ],
       "Values": [
         "1",
         "0"
@@ -198,7 +234,9 @@
     },
     {
       "Name": "GPUForceClkOn",
-      "Path": "/sys/class/kgsl/kgsl-3d0/force_clk_on",
+      "Paths": [
+        "/sys/class/kgsl/kgsl-3d0/force_clk_on"
+      ],
       "Values": [
         "1",
         "0"
@@ -207,7 +245,9 @@
     },
     {
       "Name": "GPUIdleTimer",
-      "Path": "/sys/class/kgsl/kgsl-3d0/idle_timer",
+      "Paths": [
+        "/sys/class/kgsl/kgsl-3d0/idle_timer"
+      ],
       "Values": [
         "2000",
         "80"
@@ -216,7 +256,9 @@
     },
     {
       "Name": "CDCpusetCpus",
-      "Path": "/dev/cpuset/camera-daemon/cpus",
+      "Paths": [
+        "/dev/cpuset/camera-daemon/cpus"
+      ],
       "Values": [
         "0-5",
         "0-7"
@@ -225,7 +267,9 @@
     },
     {
       "Name": "CDDCpusetCpus",
-      "Path": "/dev/cpuset/camera-daemon-dedicated/cpus",
+      "Paths": [
+        "/dev/cpuset/camera-daemon-dedicated/cpus"
+      ],
       "Values": [
         "6-7",
         "0-7"
@@ -234,7 +278,9 @@
     },
     {
       "Name": "CPUBWHystTriggerCount",
-      "Path": "/sys/class/devfreq/soc:qcom,cpu-cpu-ddr-bw/bw_hwmon/hyst_trigger_count",
+      "Paths": [
+        "/sys/class/devfreq/soc:qcom,cpu-cpu-ddr-bw/bw_hwmon/hyst_trigger_count"
+      ],
       "Values": [
         "0",
         "3"
@@ -242,7 +288,9 @@
     },
     {
       "Name": "CPUBWHistMemory",
-      "Path": "/sys/class/devfreq/soc:qcom,cpu-cpu-ddr-bw/bw_hwmon/hist_memory",
+      "Paths": [
+        "/sys/class/devfreq/soc:qcom,cpu-cpu-ddr-bw/bw_hwmon/hist_memory"
+      ],
       "Values": [
         "0",
         "20"
@@ -250,7 +298,9 @@
     },
     {
       "Name": "CPUBWHystLength",
-      "Path": "/sys/class/devfreq/soc:qcom,cpu-cpu-ddr-bw/bw_hwmon/hyst_length",
+      "Paths": [
+        "/sys/class/devfreq/soc:qcom,cpu-cpu-ddr-bw/bw_hwmon/hyst_length"
+      ],
       "Values": [
         "0",
         "10"
@@ -258,7 +308,9 @@
     },
     {
       "Name": "CPUBWMinFreq",
-      "Path": "/sys/class/devfreq/soc:qcom,cpu-cpu-ddr-bw/min_freq",
+      "Paths": [
+        "/sys/class/devfreq/soc:qcom,cpu-cpu-ddr-bw/min_freq"
+      ],
       "Values": [
         "13763",
         "5195",
@@ -269,7 +321,9 @@
     },
     {
       "Name": "PowerHALMainState",
-      "Path": "vendor.powerhal.state",
+      "Paths": [
+        "vendor.powerhal.state"
+      ],
       "Values": [
         "SUSTAINED_PERFORMANCE",
         ""
@@ -278,7 +332,9 @@
     },
     {
       "Name": "PowerHALAudioState",
-      "Path": "vendor.powerhal.audio",
+      "Paths": [
+        "vendor.powerhal.audio"
+      ],
       "Values": [
         "AUDIO_STREAMING_LOW_LATENCY",
         ""
@@ -287,7 +343,9 @@
     },
     {
       "Name": "PowerHALRenderingState",
-      "Path": "vendor.powerhal.rendering",
+      "Paths": [
+        "vendor.powerhal.rendering"
+      ],
       "Values": [
         "EXPENSIVE_RENDERING",
         ""
@@ -296,7 +354,9 @@
     },
     {
       "Name": "DoubleTapToWakeEnable",
-      "Path": "/proc/touchpanel/double_tap_enable",
+      "Paths": [
+        "/proc/touchpanel/double_tap_enable"
+      ],
       "Values": [
           "0",
           "1"
