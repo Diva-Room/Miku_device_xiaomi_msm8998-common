@@ -1,5 +1,8 @@
 # Fingerprint
 type fingerprint_device, dev_type;
 
+# Bluetooth
+type rfkill_device, dev_type;
+
 # Dynamic partitions
 typeattribute system_block_device super_block_device_type;
