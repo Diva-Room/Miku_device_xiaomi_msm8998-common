@@ -147,6 +147,8 @@ on fs
     mkdir /mnt/vendor/persist/hvdcp_opti 0770 root system
     mkdir /mnt/vendor/persist/time 0770 system system
     mkdir /mnt/vendor/persist/wlan_bt 0770 system system
+    write /sys/class/remoteproc/remoteproc1/state start
+    write /sys/class/remoteproc/remoteproc2/state start
 
 on post-fs
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s --all=/vendor_dlkm/lib/modules/modules.load
