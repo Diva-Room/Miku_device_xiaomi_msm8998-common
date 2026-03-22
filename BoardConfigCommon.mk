@@ -126,7 +126,7 @@ TARGET_RELEASETOOLS_EXTENSIONS := $(PLATFORM_PATH)
 ENABLE_VENDOR_RIL_SERVICE := true
 
 # Security patch level
-VENDOR_SECURITY_PATCH := 2025-07-05
+VENDOR_SECURITY_PATCH := 2026-02-05
 
 # SELinux
 include device/qcom/sepolicy-legacy-um/SEPolicy.mk
