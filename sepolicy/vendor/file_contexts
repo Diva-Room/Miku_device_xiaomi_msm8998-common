@@ -17,7 +17,6 @@
 /data/vendor/fpc(/.*)?                                        u:object_r:fingerprint_vendor_data_file:s0
 /data/vendor/goodix(/.*)?                                     u:object_r:fingerprint_vendor_data_file:s0
 /(mnt/vendor)/persist/fpc(/.*)?                               u:object_r:fingerprint_persist_file:s0
-/sys/devices/platform/soc/soc:fingerprint_fpc(/.*)?           u:object_r:fingerprint_sysfs:s0
 
 # Kcal
 /sys/devices/platform/kcal_ctrl.0(/.*)?                       u:object_r:sysfs_kcal:s0
