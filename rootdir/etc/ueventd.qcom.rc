@@ -35,6 +35,7 @@ firmware_directories /vendor/firmware_mnt/image/ /vendor/bt_firmware/image/ /ven
 /dev/wlan                 0660   wifi       wifi
 /dev/kgsl-3d0             0666   system     system
 /dev/ion                  0664   system     system
+/dev/rfkill               0660   bluetooth  bluetooth
 /dev/rtc0                 0660   system     system
 /dev/smd7                 0660   bluetooth  bluetooth
 /dev/ipa                  0660   radio      radio
