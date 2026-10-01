@@ -349,10 +349,10 @@ vendor/lib64/vendor.qti.diaghal-V1-ndk.so;MODULE_SUFFIX=_vendor|6d8d3efffc038e51
 
 # DRM and SEE - from Zebra
 vendor/bin/qseecomd|d997e12ace9e5ce356a4459d0d5550b03c92abe6
-vendor/lib/libQSEEComAPI.so|9d891ae6bccd1624b0794682630f7c781fe10474
+vendor/lib/libQSEEComAPI.so|9d891ae6bccd1624b0794682630f7c781fe10474|abf25986358ffd1bbb6a5193085217b555ca6065
 vendor/lib64/libGPreqcancel.so|05c3075ea7e36e5c5b56e2df60944ee69427e0ef
 vendor/lib64/libGPreqcancel_svc.so|1a1ff3f70ce592173d6398f822391b03fd5bee13
-vendor/lib64/libQSEEComAPI.so|5f86f310d93deded9447ee14dcf76b38d5e53bec
+vendor/lib64/libQSEEComAPI.so|5f86f310d93deded9447ee14dcf76b38d5e53bec|33ec5b649b75528edbf48f7922eb8c17705e2347
 vendor/lib64/libdrmfs.so|5614abef4cd59d76c94c1c6c42276ddc39c81c00
 vendor/lib64/libdrmtime.so|10b57e3f6dddf974924bc90fb620fd4d0505ef89
 vendor/lib64/libqisl.so|0c9649ba7a6c34ca8b6ce25bca22947736451fd1

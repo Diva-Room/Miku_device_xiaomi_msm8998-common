@@ -166,6 +166,11 @@ blob_fixups: blob_fixups_user_type = {
         .apktool_patch('blob-patches/ims'),
     'system_ext/priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk': blob_fixup()
         .apktool_patch('blob-patches/qcrilmsgtunnel'),
+    (
+        'vendor/lib/libQSEEComAPI.so',
+        'vendor/lib64/libQSEEComAPI.so',
+    ): blob_fixup()
+        .replace_needed('libion.so', 'libion_dmaheap.so'),
     'vendor/lib64/libqmiservices-v37.so': blob_fixup()
         .fix_soname(),
     (
