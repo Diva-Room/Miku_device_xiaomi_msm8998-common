@@ -248,7 +248,8 @@ PRODUCT_SYSTEM_PROPERTIES += \
 endif
 
 # ION
-$(call soong_config_set_bool,libion,legacy_impl,true)
+PRODUCT_PACKAGES += \
+    libion_dmaheap
 
 # IRQ
 PRODUCT_COPY_FILES += \
