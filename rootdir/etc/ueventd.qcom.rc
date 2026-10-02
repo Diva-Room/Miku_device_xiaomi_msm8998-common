@@ -41,6 +41,7 @@ firmware_directories /vendor/firmware_mnt/image/ /vendor/bt_firmware/image/ /ven
 /dev/dma_heap/system-uncached      0444   system     system
 /dev/dma_heap/qcom,system-uncached 0444   system     system
 /dev/dma_heap/reserved    0444   system     system
+/dev/dma_heap/qseecom     0444   system     system
 /dev/dma_heap/default_cma_region 0444 system     system
 /dev/dma_heap/adsp-region        0444 system     system
 /dev/rtc0                 0660   system     system
