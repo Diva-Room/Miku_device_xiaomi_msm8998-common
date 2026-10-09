@@ -67,3 +67,10 @@ genfscon sysfs /devices/platform/soc/soc:qcom,msm_ext_disp/extcon/extcon1/cable.
 # UFS
 genfscon sysfs /devices/platform/soc/1da4000.ufshc/host0/target0:0:0/0:0:0:0/block/sda/queue/discard_max_bytes  u:object_r:sysfs_mmc_host:s0
 genfscon sysfs /devices/platform/soc/1da4000.ufshc/host0/target0:0:0/0:0:0:1/block/sdb/queue/discard_max_bytes  u:object_r:sysfs_mmc_host:s0
+
+# DCVS nodes
+genfscon sysfs /devices/platform/soc/soc:qcom,cpu-cpu-ddr-bw/devfreq                             u:object_r:sysfs_devfreq:s0
+genfscon sysfs /devices/platform/soc/soc:qcom,cpu0-cpu-ddr-lat/devfreq                           u:object_r:sysfs_devfreq:s0
+genfscon sysfs /devices/platform/soc/soc:qcom,cpu4-cpu-ddr-lat/devfreq                           u:object_r:sysfs_devfreq:s0
+genfscon sysfs /devices/platform/soc/soc:qcom,cpu0-cpu-ddr-latfloor/devfreq                      u:object_r:sysfs_devfreq:s0
+genfscon sysfs /devices/platform/soc/soc:qcom,cpu4-cpu-ddr-latfloor/devfreq                      u:object_r:sysfs_devfreq:s0
