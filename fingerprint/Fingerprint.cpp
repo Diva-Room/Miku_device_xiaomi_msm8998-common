@@ -222,6 +222,11 @@ void Fingerprint::notify(const fingerprint_msg_t* msg) {
 }
 
 ndk::ScopedAStatus Fingerprint::getSensorProps(std::vector<SensorProps>* out) {
+    if (!mDevice) {
+        *out = {};
+        return ndk::ScopedAStatus::ok();
+    }
+
     std::vector<common::ComponentInfo> componentInfo = {
             {HW_COMPONENT_ID, HW_VERSION, FW_VERSION, SERIAL_NUMBER, "" /* softwareVersion */},
             {SW_COMPONENT_ID, "" /* hardwareVersion */, "" /* firmwareVersion */,
@@ -257,7 +262,7 @@ ndk::ScopedAStatus Fingerprint::createSession(int32_t sensorId, int32_t userId,
                                               std::shared_ptr<ISession>* out) {
     if (!mDevice) {
         ALOGE("createSession called without valid fingerprint HAL device");
-        return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+        return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_STATE);
     }
 
     std::shared_ptr<Session> oldSession;
