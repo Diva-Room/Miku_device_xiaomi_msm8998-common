@@ -27,6 +27,8 @@ namespace_imports = [
     'hardware/qcom-caf/common/libqti-perfd-client',
     'hardware/qcom-caf/sdm660',
     'hardware/qcom-caf/wlan',
+    'vendor/qcom/opensource/commonsys/display',
+    'vendor/qcom/opensource/commonsys-intf/display',
     'vendor/qcom/opensource/dataservices',
     'vendor/qcom/opensource/display',
 ]
@@ -41,9 +43,6 @@ lib_fixups: lib_fixups_user_type = {
         'dirac_resource.so',
         'vendor.qti.imsrtpservice@3.0',
         'vendor.qti.hardware.alarm@1.0',
-        'vendor.qti.hardware.qccsyshal@1.0',
-        'vendor.qti.hardware.qccvndhal@1.0',
-        'vendor.qti.hardware.tui_comm@1.0',
     ): lib_fixup_vendor_suffix,
     (
         'android.hardware.radio.c_shim@1.0',
@@ -53,13 +52,12 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
-    'vendor/etc/init/android.hardware.drm-service.widevine.rc': blob_fixup()
-        .regex_replace('writepid /dev/cpuset/foreground/tasks', 'task_profiles ProcessCapacityHigh'),
     'vendor/etc/seccomp_policy/imsrtp.policy': blob_fixup()
         .regex_replace('socket: 1\n', '')
         .regex_replace('\nsigreturn: 1', ''),
     'vendor/etc/izat.conf': blob_fixup()
-        .patch_file('gps/0001-gps-izat-Disable-slim_daemon.patch'),
+        .patch_file('gps/0001-gps-izat-Disable-slim_daemon.patch')
+        .regex_replace('PROCESS_GROUPS=gps wifi inet oem_2901 vendor_ssgtzd', 'PROCESS_GROUPS=gps wifi inet oem_2901'),
     'vendor/lib/hw/camera.msm8998.so': blob_fixup()
         .binary_regex_replace(b'service.bootanim.exit', b'service.bootanim.zzzz')
         .binary_regex_replace(b'\xc1\x68\xd0\xe9\x0d\x20\xcd\xe9\x03\x20', b'\xc1\x68\xd0\xe9\x12\x20\xcd\xe9\x03\x20')
@@ -128,6 +126,17 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('android.hardware.radio.config@1.0.so', 'android.hardware.radio.c_shim@1.0.so')
         .replace_needed('android.hardware.radio.config@1.1.so', 'android.hardware.radio.c_shim@1.1.so')
         .replace_needed('android.hardware.radio.config@1.2.so', 'android.hardware.radio.c_shim@1.2.so'),
+    'vendor/lib64/hw/vendor.qti.hardware.soter@1.0-impl.so': blob_fixup()
+        .remove_needed('libhidltransport.so')
+        .remove_needed('libhwbinder.so'),
+    'system_ext/app/QtiTelephonyService/QtiTelephonyService.apk': blob_fixup()
+        .apktool_patch('blob-patches/QtiTelephonyService'),
+    'system_ext/lib64/lib-imsvideocodec.so': blob_fixup()
+        .add_needed('libgui_shim.so'),
+    'system_ext/priv-app/ims/ims.apk': blob_fixup()
+        .apktool_patch('blob-patches/ims'),
+    'system_ext/priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk': blob_fixup()
+        .apktool_patch('blob-patches/qcrilmsgtunnel'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(

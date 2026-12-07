@@ -199,7 +199,6 @@ PRODUCT_PACKAGES += \
     gnss@2.0-base.policy \
     gnss@2.0-xtra-daemon.policy \
     gnss@2.0-xtwifi-client.policy \
-    gnss@2.0-xtwifi-inet-agent.policy \
     libbatching \
     libgeofencing \
     libgnss \
@@ -207,6 +206,7 @@ PRODUCT_PACKAGES += \
     libgps.utils \
     liblocation_api \
     libloc_core \
+    libloc_socket \
     libsynergy_loc_api
 
 # GNSS configs
