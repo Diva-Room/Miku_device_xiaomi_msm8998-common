@@ -1,0 +1,19 @@
+//
+// SPDX-FileCopyrightText: 2020-2025 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+hidl_package_root {
+    name: "com.fingerprints",
+    path: "device/xiaomi/msm8998-common/interfaces/fingerprints",
+}
+
+hidl_package_root {
+    name: "vendor.goodix",
+    path: "device/xiaomi/msm8998-common/interfaces/goodix",
+}
+
+hidl_package_root {
+    name: "vendor.xiaomi",
+    path: "device/xiaomi/msm8998-common/interfaces/xiaomi",
+}
