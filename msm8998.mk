@@ -182,7 +182,7 @@ PRODUCT_PACKAGES += \
 
 # Fingerprint sensor
 PRODUCT_PACKAGES += \
-    android.hardware.biometrics.fingerprint@2.1-service.xiaomi_msm8998
+    android.hardware.biometrics.fingerprint-service.xiaomi_msm8998
 
 # Gatekeeper
 PRODUCT_PACKAGES += \
@@ -309,6 +309,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     fstab.qcom \
     fstab.qcom.ramdisk \
+    init.fingerprint.rc \
     init.parts.rc \
     init.qcom.rc \
     init.qcom.usb.rc \
