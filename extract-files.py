@@ -95,7 +95,8 @@ blob_fixups: blob_fixups_user_type = {
         .remove_needed('libharfbuzz_ng.so')
         .remove_needed('libheif.so')
         .remove_needed('libicuuc.so')
-        .remove_needed('libminikin.so'),
+        .remove_needed('libminikin.so')
+        .replace_needed('libdng_sdk.so', 'libdng_sdk_shim.so'),
     'vendor/lib/libarcsoft_beauty_shot.so': blob_fixup()
         .remove_needed('libandroid.so')
         .replace_needed('libstdc++.so', 'libstdc++_vendor.so'),
