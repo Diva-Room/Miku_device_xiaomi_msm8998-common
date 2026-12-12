@@ -132,8 +132,6 @@ blob_fixups: blob_fixups_user_type = {
         .remove_needed('libhwbinder.so'),
     'system_ext/app/QtiTelephonyService/QtiTelephonyService.apk': blob_fixup()
         .apktool_patch('blob-patches/QtiTelephonyService'),
-    'system_ext/lib64/lib-imsvideocodec.so': blob_fixup()
-        .add_needed('libgui_shim.so'),
     'system_ext/priv-app/ims/ims.apk': blob_fixup()
         .apktool_patch('blob-patches/ims'),
     'system_ext/priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk': blob_fixup()

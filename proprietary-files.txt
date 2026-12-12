@@ -611,8 +611,10 @@ vendor/radio/qcril_database/upgrade/5_version_update_ecc_table.sql|fcb2cba3bfd71
 vendor/radio/qcril_database/upgrade/6_version_update_ecc_table.sql|0fdf4b6ccb48906b37885e060429f79c9fd6bdbf
 vendor/radio/qcril_database/upgrade/7_version_update_ecc_table.sql|9a76d5747da2876b87b214579c9d74ae92d218d7
 
+# Radio - IMS - from Xiaomi 13 Pro (OS3.0.312.0.WMBCNXM)
+system_ext/lib64/lib-imsvideocodec.so|79a05c06795fc750d0e022b790ecaca78a97ace5
+
 # Radio - IMS - from Zebra
-system_ext/lib64/lib-imsvideocodec.so|4e754b5b78fa4228c7f7bb639e3e4edec984cfc5|9e9a40bb1fd0ed252df525faad82b02ac7729d6d
 system_ext/lib64/lib-imsvt.so|aa6aaee7ec89ccab0a8314f13cdb37b5f4a0b3e4
 system_ext/lib64/lib-imsvtextutils.so|5048a889d3289471ea338b9139053b61f267495a
 system_ext/lib64/lib-imsvtutils.so|80cb83ced3f289e2fe8f444cf0cfd8c2842f4818
