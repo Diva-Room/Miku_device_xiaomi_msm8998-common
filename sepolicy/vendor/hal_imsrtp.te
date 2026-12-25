@@ -1,1 +1,6 @@
 dontaudit hal_imsrtp diag_device:chr_file rw_file_perms;
+
+allow hal_imsrtp {
+    dmabuf_heap_device
+    dmabuf_system_heap_device
+}:chr_file r_file_perms;

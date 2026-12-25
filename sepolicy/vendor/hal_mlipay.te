@@ -12,7 +12,10 @@ add_hwservice(hal_mlipay_server, hal_mlipay_hwservice)
 allow hal_mlipay_client hal_mlipay_hwservice:hwservice_manager find;
 
 allow hal_mlipay_default tee_device:chr_file rw_file_perms;
-allow hal_mlipay_default ion_device:chr_file r_file_perms;
+allow hal_mlipay_default {
+    dmabuf_heap_device
+    dmabuf_system_heap_device
+}:chr_file r_file_perms;
 
 r_dir_file(hal_mlipay_default, firmware_file)
 get_prop(hal_mlipay_default, vendor_fp_prop)
