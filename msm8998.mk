@@ -149,6 +149,10 @@ PRODUCT_COPY_FILES += \
 # DebugFS
 PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
 
+# DMA-BUF heap backend
+$(call soong_config_set_bool,qtidisplay,use_dmabufheap,true)
+$(call soong_config_set_bool,qtimedia,use_dmabufheap,true)
+
 # Display
 PRODUCT_PACKAGES += \
     gralloc.msm8998 \
