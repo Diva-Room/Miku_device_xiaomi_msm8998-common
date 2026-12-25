@@ -161,6 +161,7 @@ on post-fs-data
 on boot
     start vendor.rmt_storage
     start vendor.tftp_server
+    start vendor.thermal-hal
 
 on property:init.svc.vendor.rmt_storage=running
     write /sys/class/remoteproc/remoteproc0/state start
