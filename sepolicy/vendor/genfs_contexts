@@ -5,9 +5,9 @@ genfscon sysfs /devices/platform/fingerprint_fpc                                
 genfscon sysfs /devices/virtual/graphics/fb0/idle_state         u:object_r:sysfs_graphics:s0
 
 # LED
-genfscon sysfs /devices/platform/soc/800f000.qcom,spmi/spmi-0/spmi0-03/800f000.qcom,spmi:qcom,pmi8998@3:qcom,leds@d000/leds/button-backlight u:object_r:sysfs_graphics:s0
-genfscon sysfs /devices/platform/soc/800f000.qcom,spmi/spmi-0/spmi0-03/800f000.qcom,spmi:qcom,pmi8998@3:qcom,leds@d000/leds/button-backlight1 u:object_r:sysfs_graphics:s0
-genfscon sysfs /devices/platform/soc/800f000.qcom,spmi/spmi-0/spmi0-03/800f000.qcom,spmi:qcom,pmi8998@3:qcom,leds@d000/leds/white u:object_r:sysfs_graphics:s0
+genfscon sysfs /devices/platform/soc@0/800f000.spmi/spmi-0/0-03/800f000.spmi:pmic@3:pwm/leds/button-backlight                                 u:object_r:sysfs_graphics:s0
+genfscon sysfs /devices/platform/soc@0/800f000.spmi/spmi-0/0-03/800f000.spmi:pmic@3:pwm/leds/button-backlight1                                u:object_r:sysfs_graphics:s0
+genfscon sysfs /devices/platform/soc@0/800f000.spmi/spmi-0/0-03/800f000.spmi:pmic@3:pwm/leds/white                                            u:object_r:sysfs_graphics:s0
 
 # Power
 genfscon proc /sys/kernel/sched_boost                           u:object_r:proc_sched:s0
@@ -16,7 +16,7 @@ genfscon proc /sys/kernel/sched_boost                           u:object_r:proc_
 genfscon sysfs /devices/platform/soc/800f000.qcom,spmi/spmi-0/spmi0-00/800f000.qcom,spmi:qcom,pm8998@0:qcom,pm8998_rtc/rtc u:object_r:sysfs_rtc:s0
 
 # Secure touch
-genfscon sysfs /devices/platform/soc/c179000.i2c/i2c-5/5-0020 u:object_r:sysfs_sectouch:s0
+genfscon sysfs /devices/platform/soc@0/c179000.i2c/i2c-11/11-0020                                                                             u:object_r:sysfs_sectouch:s0
 
 # SSR
 genfscon sysfs /devices/platform/soc/4080000.qcom,mss/subsys0/name                               u:object_r:sysfs_ssr:s0
@@ -34,9 +34,6 @@ genfscon sysfs /devices/platform/soc/cce0000.qcom,venus/subsys4/restart_level   
 genfscon sysfs /devices/platform/soc/1d0101c.qcom,spss/subsys5/restart_level                     u:object_r:sysfs_ssr_toggle:s0
 genfscon sysfs /devices/platform/soc/soc:qcom,kgsl-hyp/subsys6/restart_level                     u:object_r:sysfs_ssr_toggle:s0
 
-# Vibrator
-genfscon sysfs /devices/platform/soc/800f000.qcom,spmi/spmi-0/spmi0-03/800f000.qcom,spmi:qcom,pmi8998@3:qcom,haptics@c000/leds/vibrator u:object_r:sysfs_leds:s0
-
 # PMIC / Power supply / Backlight
 genfscon sysfs /devices/platform/soc/800f000.qcom,spmi/spmi-0/spmi0-02/800f000.qcom,spmi:qcom,pmi8998@2:qcom,qpnp-smb2/power_supply/battery   u:object_r:sysfs_battery_supply:s0
 genfscon sysfs /devices/platform/soc/800f000.qcom,spmi/spmi-0/spmi0-02/800f000.qcom,spmi:qcom,pmi8998@2:qcom,qpnp-smb2/power_supply/dc        u:object_r:sysfs_battery_supply:s0
@@ -46,7 +43,6 @@ genfscon sysfs /devices/platform/soc/800f000.qcom,spmi/spmi-0/spmi0-02/800f000.q
 genfscon sysfs /devices/platform/soc/800f000.qcom,spmi/spmi-0/spmi0-02/800f000.qcom,spmi:qcom,pmi8998@2:qcom,qpnp-smb2/power_supply/main      u:object_r:sysfs_battery_supply:s0
 genfscon sysfs /devices/platform/soc/800f000.qcom,spmi/spmi-0/spmi0-02/800f000.qcom,spmi:qcom,pmi8998@2:qcom,usb-pdphy@1700/usbpd/usbpd0    u:object_r:sysfs_usbpd_device:s0
 genfscon sysfs /devices/platform/soc/c1b5000.i2c/i2c-7/7-0008/c1b5000.i2c:qcom,smb138x@8:qcom,smb1381-charger@1000/power_supply/parallel  u:object_r:sysfs_battery_supply:s0
-genfscon sysfs /devices/platform/soc/800f000.qcom,spmi/spmi-0/spmi0-03/800f000.qcom,spmi:qcom,pmi8998@3:qcom,leds@d300/leds      u:object_r:sysfs_leds:s0
 genfscon sysfs /devices/platform/soc/800f000.qcom,spmi/spmi-0/spmi0-03/800f000.qcom,spmi:qcom,pmi8998@3:qcom,leds@d800/backlight/backlight u:object_r:sysfs_graphics:s0
 
 # Extcon
@@ -60,10 +56,6 @@ genfscon sysfs /devices/platform/soc/soc:qcom,msm_ext_disp/extcon/extcon0/cable.
 genfscon sysfs /devices/platform/soc/soc:qcom,msm_ext_disp/extcon/extcon0/cable.1/name           u:object_r:sysfs_graphics:s0
 genfscon sysfs /devices/platform/soc/soc:qcom,msm_ext_disp/extcon/extcon1/cable.0/name           u:object_r:sysfs_graphics:s0
 genfscon sysfs /devices/platform/soc/soc:qcom,msm_ext_disp/extcon/extcon1/cable.1/name           u:object_r:sysfs_graphics:s0
-
-# UFS
-genfscon sysfs /devices/platform/soc/1da4000.ufshc/host0/target0:0:0/0:0:0:0/block/sda/queue/discard_max_bytes  u:object_r:sysfs_mmc_host:s0
-genfscon sysfs /devices/platform/soc/1da4000.ufshc/host0/target0:0:0/0:0:0:1/block/sdb/queue/discard_max_bytes  u:object_r:sysfs_mmc_host:s0
 
 # DCVS nodes
 genfscon sysfs /devices/platform/soc/soc:qcom,cpu-cpu-ddr-bw/devfreq                             u:object_r:sysfs_devfreq:s0
@@ -103,13 +95,7 @@ genfscon sysfs /devices/platform/soc/cce0000.qcom,venus/wakeup u:object_r:sysfs_
 genfscon sysfs /devices/platform/soc/18800000.qcom,icnss/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/soc:smp2p-slpi/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/1d0101c.qcom,spss/wakeup u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/c17a000.i2c/i2c-6/6-0028/wakeup u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/c179000.i2c/i2c-5/5-0020/synaptics_force.0/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/soc:qcom,smp2p_sleepstate/wakeup u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/ca0c000.qcom,cci/ca0c000.qcom,cci:qcom,camera@0/video4linux/video4/wakeup u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/ca0c000.qcom,cci/ca0c000.qcom,cci:qcom,camera@1/video4linux/video5/wakeup u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/ca0c000.qcom,cci/ca0c000.qcom,cci:qcom,camera@2/video4linux/video5/wakeup u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/ca0c000.qcom,cci/ca0c000.qcom,cci:qcom,camera@2/video4linux/video6/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/800f000.qcom,spmi/spmi-0/spmi0-00/800f000.qcom,spmi:qcom,pm8998@0:qcom,pm8998_rtc/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/800f000.qcom,spmi/spmi-0/spmi0-00/800f000.qcom,spmi:qcom,pm8998@0:qcom,power-on@800/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/800f000.qcom,spmi/spmi-0/spmi0-02/800f000.qcom,spmi:qcom,pmi8998@2:qcom,power-on@800/wakeup u:object_r:sysfs_wakeup:s0
@@ -133,3 +119,51 @@ genfscon sysfs /touchpanel                                                      
 # Wakeup
 genfscon sysfs /devices/platform/fingerprint_fpc/wakeup                                                                                       u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/fingerprint_goodix/wakeup                                                                                    u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/gpio-hall-sensor/wakeup                                                                                      u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/gpio-keys/wakeup                                                                                             u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/c179000.i2c/i2c-11/11-0020/synaptics_force.0/wakeup                                                    u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/c17a000.i2c/i2c-12/12-0028/wakeup                                                                      u:object_r:sysfs_wakeup:s0
+
+# Mainline soc@0 MSM8998 sysfs contexts
+genfscon sysfs /devices/platform/soc@0/1da4000.ufshc/host0/target0:0:0/0:0:0:0/block/sda/mq/0/nr_tags                                       u:object_r:sysfs_mmc_host:s0
+genfscon sysfs /devices/platform/soc@0/1da4000.ufshc/host0/target0:0:0/0:0:0:0/block/sda/queue/discard_max_bytes                            u:object_r:sysfs_mmc_host:s0
+genfscon sysfs /devices/platform/soc@0/1da4000.ufshc/host0/target0:0:0/0:0:0:1/block/sdb/queue/discard_max_bytes                            u:object_r:sysfs_mmc_host:s0
+genfscon sysfs /devices/platform/soc@0/5000000.gpu/devfreq/5000000.gpu                                                                      u:object_r:sysfs_kgsl:s0
+genfscon sysfs /devices/platform/soc@0/5000000.gpu/kgsl/kgsl-3d0                                                                            u:object_r:sysfs_kgsl:s0
+genfscon sysfs /devices/platform/soc@0/5000000.gpu/kgsl/kgsl-3d0/snapshot                                                                   u:object_r:sysfs_kgsl_snapshot:s0
+genfscon sysfs /devices/platform/soc@0/5000000.gpu/kgsl/kgsl-3d0/gpu_model                                                                  u:object_r:sysfs_kgsl_gpu_model:s0
+genfscon sysfs /devices/platform/soc@0/5000000.gpu/kgsl/kgsl-3d0/gpuclk                                                                     u:object_r:vendor_sysfs_kgsl_gpuclk:s0
+genfscon sysfs /devices/platform/soc@0/c900000.qcom,mdss_mdp/caps                                                                           u:object_r:sysfs_graphics:s0
+genfscon sysfs /devices/platform/soc@0/c900000.qcom,mdss_mdp/bw_mode_bitmap                                                                 u:object_r:sysfs_graphics:s0
+genfscon sysfs /devices/platform/soc@0/c900000.qcom,mdss_mdp/c900000.qcom,mdss_mdp:qcom,mdss_fb_primary/leds                                u:object_r:sysfs_leds:s0
+genfscon sysfs /devices/platform/soc@0/800f000.spmi/spmi-0/0-03/800f000.spmi:pmic@3:leds@d800/backlight                                     u:object_r:sysfs_leds:s0
+genfscon sysfs /devices/platform/soc@0/8c0000.qcom,msm-cam/video4linux                                                                      u:object_r:sysfs_graphics:s0
+genfscon sysfs /devices/platform/soc@0/caa0000.qcom,jpeg/video4linux                                                                        u:object_r:sysfs_graphics:s0
+genfscon sysfs /devices/platform/soc@0/caa4000.qcom,fd/video4linux                                                                          u:object_r:sysfs_graphics:s0
+genfscon sysfs /devices/platform/soc@0/cc00000.qcom,vidc/video4linux                                                                        u:object_r:sysfs_graphics:s0
+genfscon sysfs /devices/platform/soc@0/4080000.remoteproc/remoteproc                                                                        u:object_r:sysfs_ssr:s0
+genfscon sysfs /devices/platform/soc@0/5800000.remoteproc/remoteproc                                                                        u:object_r:sysfs_ssr:s0
+genfscon sysfs /devices/platform/soc@0/17300000.remoteproc/remoteproc                                                                       u:object_r:sysfs_ssr:s0
+genfscon sysfs /devices/platform/soc@0/5800000.remoteproc/wakeup                                                                            u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/17300000.remoteproc/wakeup                                                                           u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/a800000.usb                                                                                          u:object_r:sysfs_usb:s0
+genfscon sysfs /devices/platform/soc@0/a800000.usb/wakeup                                                                                   u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/800f000.spmi/spmi-0/0-02/800f000.spmi:pmic@2:typec@1300/typec                                        u:object_r:sysfs_typec:s0
+genfscon sysfs /devices/platform/soc@0/800f000.spmi/spmi-0/0-02/800f000.spmi:pmic@2:typec@1300/wakeup                                       u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/800f000.spmi/spmi-0/0-02/800f000.spmi:pmic@2:charger@1000/power_supply                               u:object_r:sysfs_battery_supply:s0
+genfscon sysfs /devices/platform/soc@0/800f000.spmi/spmi-0/0-02/800f000.spmi:pmic@2:fuel-gauge@4000/power_supply                            u:object_r:sysfs_battery_supply:s0
+genfscon sysfs /devices/platform/soc@0/800f000.spmi/spmi-0/0-02/800f000.spmi:pmic@2:typec@1300/power_supply                                 u:object_r:sysfs_battery_supply:s0
+genfscon sysfs /devices/platform/soc@0/800f000.spmi/spmi-0/0-02/800f000.spmi:pmic@2:charger@1000/wakeup                                     u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/800f000.spmi/spmi-0/0-00/800f000.spmi:pmic@0:adc@3100                                                u:object_r:sysfs_vadc_dev:s0
+genfscon sysfs /devices/platform/soc@0/800f000.spmi/spmi-0/0-02/800f000.spmi:pmic@2:adc@4500                                                u:object_r:sysfs_vadc_dev:s0
+genfscon sysfs /devices/platform/soc@0/800f000.spmi/spmi-0/0-03/800f000.spmi:pmic@3:led-controller@d300/leds                                u:object_r:sysfs_leds:s0
+genfscon sysfs /devices/platform/soc@0/800f000.spmi/spmi-0/0-00/800f000.spmi:pmic@0:rtc@6000/rtc                                            u:object_r:sysfs_rtc:s0
+genfscon sysfs /devices/platform/soc@0/800f000.spmi/spmi-0/0-00/800f000.spmi:pmic@0:rtc@6000/wakeup                                         u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/800f000.spmi/spmi-0/0-00/800f000.spmi:pmic@0:rtc@6000/rtc/rtc0/alarmtimer.0.auto/wakeup               u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/10ab000.thermal/wakeup                                                                               u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/10ae000.thermal/wakeup                                                                               u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/800f000.spmi/spmi-0/0-00/800f000.spmi:pmic@0:pon@800/800f000.spmi:pmic@0:pon@800:pwrkey/wakeup       u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/18800000.qcom,icnss/net                                                                              u:object_r:sysfs_net:s0
+genfscon sysfs /devices/platform/soc@0/18800000.qcom,icnss/wakeup                                                                           u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/1e00000.ipa/wakeup                                                                                   u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/88f00000.memory/uio                                                                                        u:object_r:sysfs_uio:s0

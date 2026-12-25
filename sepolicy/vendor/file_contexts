@@ -1,3 +1,7 @@
+# Block devices (mainline soc@0 UFS)
+/dev/block/platform/soc@0/1da4000\.ufshc/by-name/oops         u:object_r:metadata_block_device:s0
+/dev/block/platform/soc@0/1da4000\.ufshc/by-name/cust         u:object_r:system_block_device:s0
+
 # Camera HAL
 /(vendor|system/vendor)/bin/hw/android\.hardware\.camera\.provider-service(_32)?\.lineage u:object_r:hal_camera_default_exec:s0
 
@@ -54,3 +58,36 @@
 
 # Thermal HAL
 /(vendor|system/vendor)/bin/hw/android\.hardware\.thermal-service\.pixel u:object_r:hal_thermal_default_exec:s0
+
+# Mainline soc@0 display / camera / video / audio sysfs
+/sys/devices(/platform)?/soc@0/[a-f0-9]+\.qcom,mdss_mdp/(caps|bw_mode_bitmap)               u:object_r:sysfs_graphics:s0
+/sys/devices(/platform)?/soc@0/[a-f0-9]+\.qcom,msm-cam/video4linux/video[0-9]+/name(/.*)?   u:object_r:sysfs_graphics:s0
+/sys/devices(/platform)?/soc@0/[a-f0-9]+\.qcom,cci/[a-z0-9]+\.qcom,cci:qcom,camera@[0-3]/video4linux/video[0-9]+/name(/.*)? u:object_r:sysfs_graphics:s0
+/sys/devices(/platform)?/soc@0/[a-f0-9]+\.qcom,vidc/video4linux/video[0-9]+/name(/.*)?      u:object_r:sysfs_graphics:s0
+/sys/devices/virtual/misc/msm_(aac|alac|amrnb|amrwb|amrwbplus|ape|evrc|g711alaw|g711mlaw|mp3|multi_aac|qcelp|wma|wmapro)/wakeup[0-9]+(/.*)? u:object_r:sysfs_wakeup:s0
+
+# Mainline soc@0 UFS block devices
+/dev/block/platform/soc@0/1da4000\.ufshc/by-name/fsc          u:object_r:modem_efs_partition_device:s0
+/dev/block/platform/soc@0/1da4000\.ufshc/by-name/fsg          u:object_r:modem_efs_partition_device:s0
+/dev/block/platform/soc@0/1da4000\.ufshc/by-name/modemst1     u:object_r:modem_efs_partition_device:s0
+/dev/block/platform/soc@0/1da4000\.ufshc/by-name/modemst2     u:object_r:modem_efs_partition_device:s0
+/dev/block/platform/soc@0/1da4000\.ufshc/by-name/ssd          u:object_r:ssd_device:s0
+/dev/block/platform/soc@0/1da4000\.ufshc/by-name/misc         u:object_r:misc_block_device:s0
+/dev/block/platform/soc@0/1da4000\.ufshc/by-name/rpm          u:object_r:rpmb_device:s0
+/dev/block/platform/soc@0/1da4000\.ufshc/by-name/system       u:object_r:system_block_device:s0
+/dev/block/platform/soc@0/1da4000\.ufshc/by-name/userdata     u:object_r:userdata_block_device:s0
+/dev/block/platform/soc@0/1da4000\.ufshc/by-name/msadp        u:object_r:mba_debug_dev:s0
+/dev/block/platform/soc@0/1da4000\.ufshc/by-name/dip          u:object_r:dip_device:s0
+/dev/block/platform/soc@0/1da4000\.ufshc/by-name/mdtp         u:object_r:mdtp_device:s0
+/dev/block/platform/soc@0/1da4000\.ufshc/by-name/boot         u:object_r:boot_block_device:s0
+/dev/block/platform/soc@0/1da4000\.ufshc/by-name/recovery     u:object_r:recovery_block_device:s0
+/dev/block/platform/soc@0/1da4000\.ufshc/by-name/cache        u:object_r:cache_block_device:s0
+/dev/block/platform/soc@0/1da4000\.ufshc/by-name/frp          u:object_r:frp_block_device:s0
+/dev/block/platform/soc@0/1da4000\.ufshc/by-name/persist      u:object_r:persist_block_device:s0
+
+# Mainline soc@0 MSM8998 camera & PMI8998 battery supply wakeups
+/sys/devices(/platform)?/soc@0/caa0000\.qcom,jpeg/video4linux/video[0-9]+/name(/.*)? u:object_r:sysfs_jpeg:s0
+/sys/devices/platform/soc@0/ca0c000\.qcom,cci/ca0c000\.qcom,cci:qcom,camera@[0-2]/video4linux/video[0-9]+/wakeup[0-9]+(/.*)?  u:object_r:sysfs_wakeup:s0
+/sys/devices/platform/soc@0/800f000\.spmi/spmi-0/0-02/800f000\.spmi:pmic@2:charger@1000/power_supply/[^/]+/wakeup[0-9]+(/.*)?    u:object_r:sysfs_wakeup:s0
+/sys/devices/platform/soc@0/800f000\.spmi/spmi-0/0-02/800f000\.spmi:pmic@2:fuel-gauge@4000/power_supply/[^/]+/wakeup[0-9]+(/.*)? u:object_r:sysfs_wakeup:s0
+/sys/devices/platform/soc@0/800f000\.spmi/spmi-0/0-02/800f000\.spmi:pmic@2:typec@1300/power_supply/[^/]+/wakeup[0-9]+(/.*)?      u:object_r:sysfs_wakeup:s0
