@@ -11,11 +11,7 @@
 vendor/lib/libfastcvopt.so|a427855a25216b6e55d6647ccc2c442f378e549d
 
 # ADSP
-vendor/bin/adsprpcd
-vendor/lib/libadsprpc.so
 vendor/lib/libfastcvadsp_stub.so
-vendor/lib64/libadsp_default_listener.so
-vendor/lib64/libadsprpc.so
 
 # ADSP modules
 vendor/lib/rfsa/adsp/dirac_resource.dar
@@ -718,10 +714,8 @@ vendor/lib64/vendor.qti.imsrtpservice@3.0.so;MODULE_SUFFIX=_vendor|bdda09f0e35d1
 vendor/lib64/vendor.qti.ims.rcsconfig@2.1.so|f2e30c6693a33f3cd3d836dd1195a501e2318121
 
 # Sensors
-vendor/lib/libsdsprpc.so
 vendor/lib/libsns_low_lat_stream_stub.so
 vendor/lib/sensors.ssc.so
-vendor/lib64/libsdsprpc.so
 vendor/lib64/libsns_low_lat_stream_stub.so
 vendor/lib64/sensors.ssc.so
 

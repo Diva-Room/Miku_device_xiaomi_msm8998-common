@@ -1,0 +1,4 @@
+service vendor.adsprpcd /vendor/bin/adsprpcd
+    class main
+    user system
+    group media

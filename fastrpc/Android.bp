@@ -1,0 +1,131 @@
+//
+// SPDX-License-Identifier: BSD-3-Clause
+//
+
+package {
+    default_applicable_licenses: ["msm8998_fastrpc_license"],
+}
+
+license {
+    name: "msm8998_fastrpc_license",
+    license_kinds: [
+        "SPDX-license-identifier-BSD-3-Clause",
+    ],
+    license_text: [
+        "LICENSE",
+    ],
+}
+
+cc_defaults {
+    name: "msm8998_fastrpc_defaults",
+    vendor: true,
+    compile_multilib: "both",
+    local_include_dirs: [
+        "inc",
+        "src",
+    ],
+    cflags: [
+        "-fno-short-enums",
+        "-DUSE_SYSLOG",
+        "-D__ANDROID__",
+        "-U_DEBUG",
+        "-Wno-macro-redefined",
+        "-Wno-unused-parameter",
+        "-Wno-unused-variable",
+        "-Wno-unused-function",
+        "-Wno-sign-compare",
+        "-Wno-pointer-sign",
+        "-Wno-writable-strings",
+        "-Wno-format",
+        "-Wno-gnu-folding-constant",
+        "-Wno-implicit-function-declaration",
+    ],
+    shared_libs: [
+        "libcutils",
+        "libdl",
+        "liblog",
+    ],
+}
+
+cc_defaults {
+    name: "msm8998_fastrpc_rpc_defaults",
+    defaults: ["msm8998_fastrpc_defaults"],
+    export_include_dirs: ["inc"],
+    version_script: "src/symbols.lst",
+    srcs: [
+        "src/fastrpc_apps_user.c",
+        "src/remotectl_stub.c",
+        "src/listener_android.c",
+        "src/adsp_current_process_stub.c",
+        "src/adsp_current_process1_stub.c",
+        "src/apps_std_skel.c",
+        "src/apps_std_imp.c",
+        "src/apps_mem_imp.c",
+        "src/apps_mem_skel.c",
+        "src/rpcmem_android.c",
+        "src/apps_remotectl_skel.c",
+        "src/std.c",
+        "src/std_path.c",
+        "src/std_mem.c",
+        "src/std_dtoa.c",
+        "src/std_strlprintf.c",
+        "src/BufBound.c",
+        "src/std_SwapBytes.c",
+        "src/smath.c",
+        "src/atomic.c",
+        "src/cae.c",
+        "src/adspmsgd_apps_skel.c",
+        "src/adspmsgd_adsp_stub.c",
+        "src/adspmsgd_adsp1_stub.c",
+        "src/adspmsgd_apps.c",
+        "src/platform_libs.c",
+        "src/pl_list.c",
+        "src/log_config.c",
+        "src/gpls.c",
+        "src/adsp_perf_stub.c",
+        "src/fastrpc_perf.c",
+        "src/mod_table.c",
+    ],
+}
+
+cc_defaults {
+    name: "msm8998_fastrpc_listener_defaults",
+    defaults: ["msm8998_fastrpc_defaults"],
+    version_script: "src/adsp_def_symbols.lst",
+    srcs: [
+        "src/adsp_default_listener.c",
+        "src/adsp_default_listener_stub.c",
+        "src/std.c",
+        "src/std_mem.c",
+    ],
+}
+
+cc_library_shared {
+    name: "libadsprpc",
+    defaults: ["msm8998_fastrpc_rpc_defaults"],
+    cflags: ["-DDEFAULT_DOMAIN_ID=0"],
+}
+
+
+cc_library_shared {
+    name: "libadsp_default_listener",
+    defaults: ["msm8998_fastrpc_listener_defaults"],
+    shared_libs: ["libadsprpc"],
+}
+
+
+cc_binary {
+    name: "adsprpcd",
+    defaults: ["msm8998_fastrpc_defaults"],
+    compile_multilib: "64",
+    init_rc: ["vendor.adsprpcd.rc"],
+    srcs: ["src/adsprpcd.c"],
+    shared_libs: ["libadsp_default_listener"],
+}
+
+
+cc_library_shared {
+    name: "libsdsprpc",
+    defaults: ["msm8998_fastrpc_rpc_defaults"],
+    cflags: ["-DDEFAULT_DOMAIN_ID=2"],
+}
