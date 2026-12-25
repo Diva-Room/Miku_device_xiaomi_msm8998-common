@@ -1,28 +1,20 @@
 # Fingerprint
 genfscon sysfs /devices/platform/fingerprint_fpc                                                                                              u:object_r:fingerprint_sysfs:s0
+
 # LED
 genfscon sysfs /devices/platform/soc@0/800f000.spmi/spmi-0/0-03/800f000.spmi:pmic@3:pwm/leds/button-backlight                                 u:object_r:sysfs_graphics:s0
-genfscon sysfs /devices/platform/soc@0/800f000.spmi/spmi-0/0-03/800f000.spmi:pmic@3:pwm/leds/button-backlight1                                u:object_r:sysfs_graphics:s0
 genfscon sysfs /devices/platform/soc@0/800f000.spmi/spmi-0/0-03/800f000.spmi:pmic@3:pwm/leds/white                                            u:object_r:sysfs_graphics:s0
+
 # Secure touch
 genfscon sysfs /devices/platform/soc@0/c179000.i2c/i2c-11/11-0020                                                                             u:object_r:sysfs_sectouch:s0
-
-
-# Touchpanel
-genfscon sysfs /touchpanel                                                                                                                    u:object_r:sysfs_touchpanel:s0
-
-# Wakeup
-genfscon sysfs /devices/platform/fingerprint_fpc/wakeup                                                                                       u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/fingerprint_goodix/wakeup                                                                                    u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/gpio-hall-sensor/wakeup                                                                                      u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/gpio-keys/wakeup                                                                                             u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc@0/c179000.i2c/i2c-11/11-0020/synaptics_force.0/wakeup                                                    u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc@0/171c0000.slim/tasha-slim-pgd/wakeup                                                                    u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc@0/c17a000.i2c/i2c-12/12-0028/wakeup                                                                      u:object_r:sysfs_wakeup:s0
 
 # Thermal
 genfscon sysfs /devices/virtual/powercap                                                                                                     u:object_r:sysfs_thermal:s0
 genfscon sysfs /class/powercap                                                                                                               u:object_r:sysfs_thermal:s0
+
+# Touchpanel
+genfscon sysfs /touchpanel                                                                                                                    u:object_r:sysfs_touchpanel:s0
+
 # UFS
 genfscon sysfs /devices/platform/soc@0/1da4000.ufshc/host0/target0:0:0/0:0:0:0/block/sda/queue/scheduler                                      u:object_r:sysfs_mmc_host:s0
 genfscon sysfs /devices/platform/soc@0/1da4000.ufshc/host0/target0:0:0/0:0:0:1/block/sdb/queue/scheduler                                      u:object_r:sysfs_mmc_host:s0
@@ -33,6 +25,14 @@ genfscon sysfs /devices/platform/soc@0/1da4000.ufshc/host0/target0:0:0/0:0:0:3/b
 genfscon sysfs /devices/platform/soc@0/1da4000.ufshc/host0/target0:0:0/0:0:0:4/block/sde/queue/scheduler                                      u:object_r:sysfs_mmc_host:s0
 genfscon sysfs /devices/platform/soc@0/1da4000.ufshc/host0/target0:0:0/0:0:0:5/block/sdf/queue/scheduler                                      u:object_r:sysfs_mmc_host:s0
 
+# Wakeup
+genfscon sysfs /devices/platform/fingerprint_fpc/wakeup                                                                                       u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/fingerprint_goodix/wakeup                                                                                    u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/gpio-hall-sensor/wakeup                                                                                      u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/gpio-keys/wakeup                                                                                             u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/c179000.i2c/i2c-11/11-0020/synaptics_force.0/wakeup                                                    u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/171c0000.slim/tasha-slim-pgd/wakeup                                                                    u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/c17a000.i2c/i2c-12/12-0028/wakeup                                                                      u:object_r:sysfs_wakeup:s0
 
 # Graphics
 genfscon sysfs /devices/virtual/graphics/fb0/idle_state         u:object_r:sysfs_graphics:s0

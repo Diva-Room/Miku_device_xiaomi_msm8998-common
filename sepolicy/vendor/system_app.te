@@ -1,13 +1,6 @@
 allow system_app proc_pagetypeinfo:file r_file_perms;
 allow system_app proc_vmallocinfo:file r_file_perms;
 
-# FastCharge
-allow system_app sysfs_fastcharge:file rwx_file_perms;
-
-# Kcal
-allow system_app sysfs_kcal:file rwx_file_perms;
-allow system_app sysfs_kcal:dir { search };
-
 # Parts
 typeattribute system_app system_writes_vendor_properties_violators;
 allow system_app sysfs_graphics:dir search;

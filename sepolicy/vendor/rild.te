@@ -5,6 +5,5 @@ allow rild tombstone_data_file:file rw_file_perms;
 allow rild vendor_file:file ioctl;
 
 add_hwservice(rild, hal_lineage_backend_radio_config_hwservice)
-get_prop(rild, vendor_pd_locater_dbg_prop)
 
 dontaudit rild diag_device:chr_file rw_file_perms;

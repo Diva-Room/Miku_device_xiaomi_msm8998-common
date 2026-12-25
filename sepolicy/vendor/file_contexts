@@ -11,9 +11,6 @@
 # Dolby
 /vendor/bin/hw/vendor\.dolby\.hardware\.dms@1\.0-service      u:object_r:hal_dms_default_exec:s0
 
-# FastCharge
-/sys/kernel/fast_charge/force_fast_charge                     u:object_r:sysfs_fastcharge:s0
-
 # Fingerprint
 /(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.fingerprint-service\.xiaomi_msm8998 u:object_r:hal_fingerprint_default_exec:s0
 /dev/goodix_fp                                                u:object_r:fingerprint_device:s0
@@ -21,9 +18,6 @@
 /data/vendor/fpc(/.*)?                                        u:object_r:fingerprint_vendor_data_file:s0
 /data/vendor/goodix(/.*)?                                     u:object_r:fingerprint_vendor_data_file:s0
 /(mnt/vendor)/persist/fpc(/.*)?                               u:object_r:fingerprint_persist_file:s0
-
-# Kcal
-/sys/devices/platform/kcal_ctrl.0(/.*)?                       u:object_r:sysfs_kcal:s0
 
 # Light HAL
 /(vendor|system/vendor)/bin/hw/android\.hardware\.light-service\.lineage u:object_r:hal_light_default_exec:s0
@@ -52,7 +46,6 @@
 /data/vendor/thermal(/.*)?                                    u:object_r:thermal_data_file:s0
 
 # WiFi
-/(vendor|system/vendor)/bin/hw/android\.hardware\.wifi@1\.0-service\.xiaomi_msm8998 u:object_r:hal_wifi_default_exec:s0
 /vendor/bin/wifi-mac-generator                                u:object_r:wifi-mac-generator_exec:s0
 
 # Bluetooth
