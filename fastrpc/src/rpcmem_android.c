@@ -28,6 +28,7 @@
  */
 
 #include "rpcmem.h"
+#include "remote.h"
 #include "verify.h"
 #include "fastrpc_internal.h"
 #include "AEEQList.h"
@@ -61,7 +62,7 @@ struct rpc_info
 extern int open_device_node(int domain);
 static int rpcmem_open_dev()
 {
-	return open_device_node(3);
+	return open_device_node(DEFAULT_DOMAIN_ID);
 }
 
 void rpcmem_init()
@@ -105,23 +106,27 @@ int rpcmem_to_fd(void *po) {
 
 void *rpcmem_alloc_internal(int heapid, uint32 flags, int size)
 {
-	struct rpc_info *rinfo;
-	struct fastrpc_alloc_dma_buf buf;
+	struct rpc_info *rinfo = NULL;
+	struct fastrpc_alloc_dma_buf buf = { .fd = -1 };
 	int nErr = 0;
 	(void)heapid;
 	(void)flags;
 	int dev = rpcmem_open_dev();
 
+	VERIFY(dev >= 0);
+	VERIFY(size > 0);
 	VERIFY(0 != (rinfo = calloc(1, sizeof(*rinfo))));
+	rinfo->fd = -1;
+	rinfo->buf = MAP_FAILED;
 
 	buf.size = size + PAGE_SIZE;
 	buf.fd = -1;
 	buf.flags = 0;
 
-	VERIFY((0 == ioctl(dev, FASTRPC_IOCTL_ALLOC_DMA_BUFF, (unsigned long)&buf)) || errno == ENOTTY);
-	VERIFY(0 != (rinfo->buf = mmap(0, size, PROT_READ | PROT_WRITE, MAP_SHARED, buf.fd, 0)));
+	VERIFY(0 == ioctl(dev, FASTRPC_IOCTL_ALLOC_DMA_BUFF, (unsigned long)&buf));
+	VERIFY(buf.fd >= 0);
+	VERIFY(MAP_FAILED != (rinfo->buf = mmap(0, size, PROT_READ | PROT_WRITE, MAP_SHARED, buf.fd, 0)));
 	rinfo->fd = buf.fd;
-	rinfo->aligned_buf = (void *)(((uintptr_t)rinfo->buf /*+ PAGE_SIZE*/) & PAGE_MASK);
 	rinfo->aligned_buf = rinfo->buf;
 	rinfo->size = size;
 	pthread_mutex_lock(&rpcmt);
@@ -132,14 +137,10 @@ void *rpcmem_alloc_internal(int heapid, uint32 flags, int size)
 bail:
 	if (nErr)
 	{
+		if (buf.fd >= 0)
+			close(buf.fd);
 		if (rinfo)
-		{
-			if (rinfo->buf)
-			{
-				free(rinfo->buf);
-			}
 			free(rinfo);
-		}
 	}
 	return 0;
 }
@@ -148,7 +149,6 @@ void rpcmem_free_internal(void *po)
 {
 	struct rpc_info *rinfo, *rfree = 0;
 	QNode *pn, *pnn;
-	int nErr = 0;
 
 	pthread_mutex_lock(&rpcmt);
 	QLIST_NEXTSAFE_FOR_ALL(&rpclst, pn, pnn)
@@ -164,14 +164,12 @@ void rpcmem_free_internal(void *po)
 	pthread_mutex_unlock(&rpcmt);
 	if (rfree)
 	{
-		int dev = rpcmem_open_dev();
-
-		munmap(rfree->buf, rfree->size);
+		if (rfree->buf && rfree->buf != MAP_FAILED)
+			munmap(rfree->buf, rfree->size);
+		if (rfree->fd >= 0)
+			close(rfree->fd);
 		free(rfree);
 	}
-bail:
-	return;
-
 }
 
 void rpcmem_free(void* po) {

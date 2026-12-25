@@ -82,8 +82,12 @@
 #define CDSPRPC_DEVICE "/dev/fastrpc-cdsp"
 
 /* Secure and default device nodes */
-#define SECURE_DEVICE "/dev/fastrpc-adsp-secure"
-#define DEFAULT_DEVICE "/dev/fastrpc-adsp"
+#define ADSPRPC_SECURE_DEVICE "/dev/fastrpc-adsp-secure"
+#define SDSPRPC_SECURE_DEVICE "/dev/fastrpc-sdsp-secure"
+#define MDSPRPC_SECURE_DEVICE "/dev/fastrpc-mdsp-secure"
+#define CDSPRPC_SECURE_DEVICE "/dev/fastrpc-cdsp-secure"
+#define SECURE_DEVICE ADSPRPC_SECURE_DEVICE
+#define DEFAULT_DEVICE ADSPRPC_DEVICE
 
 #define INVALID_DOMAIN_ID -1
 #define INVALID_HANDLE (remote_handle64)(-1)
@@ -750,8 +754,7 @@ int remote_handle_invoke_domain(int domain, remote_handle handle, uint32_t sc, r
     struct fastrpc_invoke invoke;
 	struct fastrpc_invoke_args *args;
 	int bufs, i, req, nErr = 0;
-	int dev;
-	VERIFY(dev != -1);
+	int dev = -1;
 	invoke.handle = handle;
 	invoke.sc = sc;
 	struct handle_list* list;
@@ -1199,21 +1202,38 @@ bail:
 
 int remote_mmap64(int fd, uint32_t flags, uint64_t vaddrin, int64_t size, uint64_t* vaddrout) {
 	struct handle_list* list;
-	struct fastrpc_ioctl_mmap mmap;
 	int dev, domain, nErr = AEE_SUCCESS;
 
+	VERIFYC(NULL != vaddrout, AEE_EMEMPTR);
 	list = (struct handle_list*)pthread_getspecific(tlsKey);
 	VERIFYC(NULL != list, AEE_EMEMPTR);
 	domain = (int)(list - &hlist[0]);
 	VERIFYC((domain >= 0) && (domain < NUM_DOMAINS_EXTEND), AEE_EINVALIDDOMAIN);
 	VERIFYC(-1 != (dev = open_dev(domain)), AEE_EINVALIDDEVICE);
-	mmap.fd  = fd;
-	mmap.flags  = flags;
-	mmap.vaddrin = vaddrin;
-	mmap.size = size;
-	FARF(HIGH, "Entering %s : fd %d, vaddrin %llx, size %llx ioctl %x\n", __func__, fd, vaddrin, size, FASTRPC_IOCTL_MMAP);
-	VERIFY(AEE_SUCCESS == (nErr = ioctl(dev, FASTRPC_IOCTL_MMAP, (unsigned long)&mmap)));
-	*vaddrout = mmap.vaddrout;
+	if (fd >= 0) {
+		struct fastrpc_mem_map map = {
+			.version = 0,
+			.fd = fd,
+			.offset = 0,
+			.flags = FASTRPC_MAP_FD,
+			.vaddrin = vaddrin,
+			.length = (uint64_t)size,
+			.attrs = 0,
+		};
+		FARF(HIGH, "Entering %s (MEM_MAP): fd %d, vaddrin %llx, size %llx\n", __func__, fd, vaddrin, size);
+		VERIFY(AEE_SUCCESS == (nErr = ioctl(dev, FASTRPC_IOCTL_MEM_MAP, (unsigned long)&map)));
+		*vaddrout = map.vaddrout;
+	} else {
+		struct fastrpc_ioctl_mmap mmap = {
+			.fd = fd,
+			.flags = flags,
+			.vaddrin = 0,
+			.size = size,
+		};
+		FARF(HIGH, "Entering %s (MMAP): fd %d, flags %x, size %llx\n", __func__, fd, flags, size);
+		VERIFY(AEE_SUCCESS == (nErr = ioctl(dev, FASTRPC_IOCTL_MMAP, (unsigned long)&mmap)));
+		*vaddrout = mmap.vaddrout;
+	}
 bail:
 	if (nErr != AEE_SUCCESS) {
 		FARF(ERROR, "Error %x: remote mmap64 failed. fd %x, flags %x, vaddrin %llx, size %zx\n", nErr, fd, flags, vaddrin, size);
@@ -1222,7 +1242,20 @@ bail:
 }
 
 int remote_mmap(int fd, uint32_t flags, uint32_t vaddrin, int size, uint32_t* vaddrout) {
-	return remote_mmap64(fd, flags, (uintptr_t)vaddrin, (int64_t)size, (uint64_t*)vaddrout);
+	uint64_t out = 0;
+	int nErr;
+
+	if (!vaddrout)
+		return AEE_EMEMPTR;
+	nErr = remote_mmap64(fd, flags, (uintptr_t)vaddrin, (int64_t)size, &out);
+	if (nErr != AEE_SUCCESS)
+		return nErr;
+	if (out > UINT32_MAX) {
+		remote_munmap64(out, (int64_t)size);
+		return AEE_EBADSIZE;
+	}
+	*vaddrout = (uint32_t)out;
+	return AEE_SUCCESS;
 }
 
 int remote_munmap64(uint64_t vaddrout, int64_t size) {
@@ -1239,7 +1272,16 @@ int remote_munmap64(uint64_t vaddrout, int64_t size) {
 	munmap.vaddrout = vaddrout;
 	munmap.size = size;
 	FARF(HIGH, "Entering %s : vaddrin %llx, size %llx\n", __func__, vaddrout, size);
-	VERIFY(AEE_SUCCESS == (nErr = ioctl(dev, FASTRPC_IOCTL_MUNMAP, (unsigned long)&munmap)));
+	nErr = ioctl(dev, FASTRPC_IOCTL_MUNMAP, (unsigned long)&munmap);
+	if (nErr != AEE_SUCCESS) {
+		struct fastrpc_mem_unmap unmap = {
+			.vesion = 0,
+			.fd = -1,
+			.vaddr = vaddrout,
+			.length = (uint64_t)size,
+		};
+		VERIFY(AEE_SUCCESS == (nErr = ioctl(dev, FASTRPC_IOCTL_MEM_UNMAP, (unsigned long)&unmap)));
+	}
 bail:
 	if (nErr != AEE_SUCCESS) {
 		FARF(ERROR, "Error %x: remote munmap64 failed. vaddrout %p, size %zx\n", nErr, vaddrout, size);
@@ -1409,14 +1451,19 @@ static const char* get_secure_domain_name(int domain_id) {
 
    switch (domain) {
       case ADSP_DOMAIN_ID:
+         name = ADSPRPC_SECURE_DEVICE;
+         break;
       case SDSP_DOMAIN_ID:
+         name = SDSPRPC_SECURE_DEVICE;
+         break;
       case MDSP_DOMAIN_ID:
-         name = SECURE_DEVICE;
+         name = MDSPRPC_SECURE_DEVICE;
          break;
       case CDSP_DOMAIN_ID:
-         // Intentional fallthrough
+         name = CDSPRPC_SECURE_DEVICE;
+         break;
       default:
-         name = DEFAULT_DEVICE;
+         name = NULL;
          break;
    }
    return name;
@@ -1448,27 +1495,13 @@ static int open_device_node_internal (int domain_id) {
     case SDSP_DOMAIN_ID:
     case MDSP_DOMAIN_ID:
       dev = open(get_secure_domain_name(domain), O_NONBLOCK);
-      if((dev < 0) && (errno == ENOENT)) {
+      if ((dev < 0) && (errno == ENOENT || errno == EACCES)) {
+        /* Fall back only within the same domain (never cross-domain). */
         FARF(HIGH, "Device node %s open failed for domain %d (errno %s),\n"
                     "falling back to node %s \n",
                     get_secure_domain_name(domain), domain, strerror(errno),
                     get_domain_name(domain));
         dev = open(get_domain_name(domain), O_NONBLOCK);
-        if((dev < 0) && (errno == ENOENT)) {
-          FARF(HIGH, "Device node %s open failed for domain %d (errno %s),"
-                    "falling back to node %s \n",
-                    get_domain_name(domain), domain, strerror(errno),
-                    DEFAULT_DEVICE);
-          dev = open(DEFAULT_DEVICE, O_NONBLOCK);
-        }
-      } else if ((dev < 0) && (errno == EACCES)) {
-         // Open the default device node if unable to open the
-         // secure device node due to permissions
-         FARF(HIGH, "Device node %s open failed for domain %d (errno %s),"
-                   "falling back to node %s \n",
-                   get_secure_domain_name(domain), domain, strerror(errno),
-                   DEFAULT_DEVICE);
-         dev = open(DEFAULT_DEVICE, O_NONBLOCK);
       }
       break;
     case CDSP_DOMAIN_ID:
@@ -1685,8 +1718,25 @@ static int apps_dev_init(int domain) {
 			if (nErr == AEE_SUCCESS) {
 				FARF(HIGH, "Successfully created user PD on domain %d (attrs 0x%x)", domain, hlist[domain].procattrs);
 			}
+		} else if (battach == STATIC_USER_PD) {
+			struct fastrpc_init_create_static uproc_static = {0};
+
+			VERIFYC(hlist[domain].dsppdname != NULL, AEE_EBADPARM);
+			uproc_static.namelen = std_strlen(hlist[domain].dsppdname) + 1;
+			uproc_static.name = (__u64)(uintptr_t)hlist[domain].dsppdname;
+			uproc_static.memlen = 2 * 1024 * 1024;
+			nErr = ioctl(hlist[domain].dev, FASTRPC_IOCTL_INIT_CREATE_STATIC,
+				     (unsigned long)&uproc_static);
+			if (nErr == AEE_SUCCESS) {
+				FARF(HIGH, "Successfully created static PD %s on domain %d",
+				     hlist[domain].dsppdname, domain);
+			}
+		} else if (battach == ATTACH_SENSORS_PD) {
+			FARF(HIGH, "%s: attaching to sensors PD for domain %d", __func__, domain);
+			VERIFY(!ioctl(hlist[domain].dev, FASTRPC_IOCTL_INIT_ATTACH_SNS) || errno == ENOTTY);
 		} else {
 			FARF(ERROR, "Error: %s called for unknown mode %d", __func__, battach);
+			nErr = AEE_EUNSUPPORTED;
 		}
 	}
 bail:

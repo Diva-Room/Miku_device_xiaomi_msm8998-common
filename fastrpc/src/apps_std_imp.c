@@ -577,19 +577,9 @@ static char* ADSP_AVS_CFG_PATH=";/etc/acdbdata/";
 #elif (defined __BRILLO__)
 static char* ADSP_LIBRARY_PATH=";/system/etc/lib/rfsa/adsp;/system/vendor/etc/lib/rfsa/adsp;/dsp";
 static char* ADSP_AVS_CFG_PATH=";/etc/acdbdata/";
-#elif (defined _ANDROID) || (defined ANDROID)
-#if (defined ANDROID_P) && (defined FULL_TREBLE)
-#ifdef SYSTEM_RPC_LIBRARY
-static char* ADSP_LIBRARY_PATH=";/system/lib/rfsa/adsp";
-static char* ADSP_AVS_CFG_PATH=";/etc/acdbdata/";
-#else
-static char* ADSP_LIBRARY_PATH=";/vendor/lib/rfsa/adsp;/vendor/dsp";
-static char* ADSP_AVS_CFG_PATH=";/vendor/etc/acdbdata/";
-#endif
-#else
-static char* ADSP_LIBRARY_PATH=";/system/lib/rfsa/adsp;/system/vendor/lib/rfsa/adsp;/dsp;/vendor/dsp";
-static char* ADSP_AVS_CFG_PATH=";/etc/acdbdata/;/vendor/etc/acdbdata/";
-#endif
+#elif (defined __ANDROID__) || (defined _ANDROID) || (defined ANDROID)
+static char* ADSP_LIBRARY_PATH=";/vendor/lib/rfsa/adsp;/vendor/dsp/adsp;/vendor/dsp/cdsp;/vendor/dsp;/dsp";
+static char* ADSP_AVS_CFG_PATH=";/vendor/etc/acdbdata/;/etc/acdbdata/";
 #elif (defined __QNX__)
 static char* ADSP_LIBRARY_PATH="/radio/lib/firmware";
 #else
