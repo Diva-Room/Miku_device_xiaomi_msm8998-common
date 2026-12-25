@@ -257,6 +257,15 @@ blob_fixups: blob_fixups_user_type = {
     ): _ion_legacy_blob_fixup(('open', '__open_2', 'ioctl'), clear_ver=False),
     'vendor/lib/libhal_dbg.so': _ion_legacy_blob_fixup(('open', '__open_2')),
     'vendor/lib/libmmcamera_dbg.so': _ion_legacy_blob_fixup(('open',), clear_ver=False),
+    'vendor/bin/netmgrd': blob_fixup()
+        .binary_regex_replace(
+            b'\x68\x02\x40\x39\x1f\xd1\x00\x71\x00\x0c\x00\x54\x1f\xd5\x00\x71\x41\x18\x00\x54',
+            b'\x68\x02\x40\x39\x1f\xd1\x00\x71\x00\x0c\x00\x54\x1f\xd5\x00\x71\x43\x18\x00\x54',
+        )
+        .binary_regex_replace(
+            b'\x68\x02\x40\x39\x1f\xd1\x00\x71\xc0\x17\x00\x54\x1f\xd5\x00\x71\x81\x23\x00\x54',
+            b'\x68\x02\x40\x39\x1f\xd1\x00\x71\xc0\x17\x00\x54\x1f\xd5\x00\x71\x83\x23\x00\x54',
+        ),
     'vendor/lib64/libqmiservices-v37.so': blob_fixup()
         .fix_soname(),
     (
