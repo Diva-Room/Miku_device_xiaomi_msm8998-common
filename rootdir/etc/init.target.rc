@@ -159,6 +159,13 @@ on post-fs-data
     mkdir /data/vendor/thermal 0771 root system
     mkdir /data/vendor/thermal/config 0771 root system
 
+on boot
+    start vendor.rmt_storage
+    start vendor.tftp_server
+
+on property:init.svc.vendor.rmt_storage=running
+    write /sys/class/remoteproc/remoteproc0/state start
+
 service vendor.per_mgr /system/vendor/bin/pm-service
     class core
     user system
