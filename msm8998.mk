@@ -128,6 +128,7 @@ PRODUCT_COPY_FILES += \
 # Bluetooth
 PRODUCT_PACKAGES += \
     android.hardware.bluetooth-service.default \
+    bt_bdaddr \
     android.hardware.bluetooth.audio-impl \
     audio.bluetooth.default \
     firmware_qca_symlink

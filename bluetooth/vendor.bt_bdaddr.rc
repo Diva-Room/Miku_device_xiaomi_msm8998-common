@@ -1,0 +1,10 @@
+on post-fs-data
+    start vendor.bt_bdaddr
+
+service vendor.bt_bdaddr /vendor/bin/bt_bdaddr
+    class main
+    user bluetooth
+    group bluetooth
+    capabilities NET_ADMIN
+    oneshot
+    disabled
