@@ -11,7 +11,7 @@ allow system_app sysfs_kcal:dir { search };
 # Parts
 typeattribute system_app system_writes_vendor_properties_violators;
 allow system_app sysfs_graphics:dir search;
-allow system_app sysfs_graphics:file rwx_file_perms;
+allow system_app sysfs_graphics:file rw_file_perms;
 
 # Reverse button
 allow system_app sysfs_leds:dir search;
