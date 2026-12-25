@@ -61,3 +61,7 @@ sys.thermal.                                                  u:object_r:thermal
 # So vendor_default_prop should be marked.
 gpu.stats.debug.level                                         u:object_r:vendor_default_prop:s0
 sdm.                                                          u:object_r:vendor_default_prop:s0
+
+# cnss-daemon
+persist.vendor.cnss-daemon.                                   u:object_r:cnss_prop:s0
+vendor.wlan.bdf.path                                          u:object_r:cnss_prop:s0
