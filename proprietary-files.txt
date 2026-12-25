@@ -8,7 +8,7 @@
 # libril-qc-hal-qmi depends on android.hardware.radio.c_shim@1.{0..2} which are gnu makefile targets
 
 # ADSP - from Zebra
-vendor/lib/libfastcvopt.so|a427855a25216b6e55d6647ccc2c442f378e549d
+vendor/lib/libfastcvopt.so|a427855a25216b6e55d6647ccc2c442f378e549d|3f5fae1a8e40d1ccd372c357fbc237cfd3dce98d
 
 # ADSP
 vendor/lib/libfastcvadsp_stub.so
@@ -38,7 +38,7 @@ vendor/lib64/vendor.qti.hardware.alarm-V1-ndk.so|c9d8bf0c39619c47493b9be5aef5664
 
 # Audio libraries - from Zebra
 vendor/lib/libacdb-fts.so|10a9d929616df9ec0e545563a2ca08c9bd814d5f
-vendor/lib/libacdbloader.so|080d3f49a528ad242fe46f07ea75f413489b4f83
+vendor/lib/libacdbloader.so|080d3f49a528ad242fe46f07ea75f413489b4f83|d75bcd98ae1ce72735f14d05238ba93c47615a3e
 vendor/lib/libacdbrtac.so|522ba52f74e3a06e128f842fca6e8781613263e9
 vendor/lib/libadiertac.so|41a56e166dab59a4d4bbd7bf1e4e25711c352b02
 vendor/lib/libadm.so|05a0611a064dafc0a9e47337cca5a780cea6de8a
@@ -424,7 +424,7 @@ vendor/lib/libVkLayer_q3dtools.so|929967e93349ede1960dec6470b175a3a6014a17
 vendor/lib/libadreno_utils.so|57dc2426c25c16a4f250f23a7dae9d7239c349d1
 vendor/lib/libc2d30_bltlib.so|6e086b51de5f0b8fb45b18fdec7b4e7d5182420b
 vendor/lib/libgpudataproducer.so|eb44b7a0103d7805fc4b92f3bd458acdc0f9deeb
-vendor/lib/libgsl.so|ac60cdedd871e7c7d3e9480bad67f9b30fa9f264
+vendor/lib/libgsl.so|ac60cdedd871e7c7d3e9480bad67f9b30fa9f264|a5627c8be818dd3e57ce80e99946195ca218cc69
 vendor/lib/libllvm-glnext.so|821440a54f02c2ed401f0ac646475cb6e8fc171f
 vendor/lib/libllvm-qcom.so|c06529a517ac14d22c098eb1d8269cadab99e63b
 vendor/lib64/egl/eglSubDriverAndroid.so|52cc62010df3eabdd440fc756e2c4abee35dabeb
@@ -440,7 +440,7 @@ vendor/lib64/libVkLayer_q3dtools.so|93fc5bf55e7799331c14f974dc031845cb25e051
 vendor/lib64/libadreno_utils.so|fd2e8e7ef74a136cab7e309827f5aaab402c9b37
 vendor/lib64/libc2d30_bltlib.so|a9eb5dcac16a17967b7418f7359070e150e519af
 vendor/lib64/libgpudataproducer.so|e15141df2b7fb90c480ea7bbf6ea9b48dbc536d2
-vendor/lib64/libgsl.so|d39c92144b3bde0a15be1a0c9599ee957e3f79c0
+vendor/lib64/libgsl.so|d39c92144b3bde0a15be1a0c9599ee957e3f79c0|26faf9da8e24780f57ad2f52247960c46a2ed520
 vendor/lib64/libllvm-glnext.so|b7f8cb7a5ab0056322cecce80172aff7c3decf0c
 vendor/lib64/libllvm-qcom.so|b55e4fbe013caee2357f77397be052db5d9e4484
 
@@ -680,7 +680,7 @@ vendor/lib64/com.qualcomm.qti.uceservice@2.2.so|bc190de9a89e6fec65de5aec1e02e91d
 vendor/lib64/com.qualcomm.qti.uceservice@2.3.so|5ecdd9d050038fe666809c16bf938143bc1326c6
 vendor/lib64/lib-imscmservice.so|09de3458b90b7c445997f894a64ad5f2ba7050fc
 vendor/lib64/lib-imsdpl.so|d590352e0c91cce06675160da5edbcdbbe481bb6
-vendor/lib64/lib-imsvtcore.so|1c4212d9716ba5255cc4b03b31ca6b428351c675
+vendor/lib64/lib-imsvtcore.so|1c4212d9716ba5255cc4b03b31ca6b428351c675|6d7d47db4cbc769275368d6523f20fe349d52b5b
 vendor/lib64/lib-rtpcommon.so|c834aff4d1f39e700cd032209e1a6eb45b3f49c0
 vendor/lib64/lib-rtpcore.so|413a9800ad50dceffa7fe592222a064fca6fd5fe
 vendor/lib64/lib-rtpsl.so|86f59590b9650eb16decb0bcde98d4447ef06682

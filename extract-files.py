@@ -4,6 +4,9 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+import os
+from functools import partial
+
 import extract_utils.tools
 
 extract_utils.tools.DEFAULT_PATCHELF_VERSION = '0_17_2'
@@ -21,6 +24,8 @@ from extract_utils.fixups_lib import (
     lib_fixups,
     lib_fixups_user_type,
 )
+from extract_utils.tools import patchelf_version_path_map
+from extract_utils.utils import run_cmd
 
 namespace_imports = [
     'device/xiaomi/msm8998-common',
@@ -64,6 +69,52 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 
+_ion_legacy_symbol_map = {
+    'open': 'ion_legacy_open',
+    '__open_2': 'ion_legacy_open_2',
+    'ioctl': 'ion_legacy_ioctl',
+}
+
+
+def _rename_ion_legacy_symbols(
+    syms: tuple[str, ...],
+    ctx,
+    file,
+    file_path: str,
+    tmp_dir: str | None = None,
+    *args,
+    **kwargs,
+):
+    map_path = os.path.join(tmp_dir, 'ion_legacy_syms.txt')
+    with open(map_path, 'w') as f:
+        for sym in syms:
+            f.write(f'{sym} {_ion_legacy_symbol_map[sym]}\n')
+    run_cmd(
+        [
+            patchelf_version_path_map['0_18'],
+            '--rename-dynamic-symbols',
+            map_path,
+            file_path,
+        ]
+    )
+
+
+def _ion_legacy_blob_fixup(
+    syms: tuple[str, ...],
+    fixup: blob_fixup | None = None,
+    add_needed: bool = True,
+    clear_ver: bool = True,
+) -> blob_fixup:
+    if fixup is None:
+        fixup = blob_fixup()
+    if clear_ver:
+        for sym in syms:
+            fixup.clear_symbol_version(sym)
+    if add_needed:
+        fixup.add_needed('libion_dmaheap.so')
+    return fixup.call(partial(_rename_ion_legacy_symbols, syms))
+
+
 def _strip_diag_coresight(ctx, file, file_path: str, *args, **kwargs):
     with open(file_path, 'r') as f:
         data = f.read()
@@ -89,13 +140,16 @@ def _sanitize_izat_groups(ctx, file, file_path: str, *args, **kwargs):
 
 
 blob_fixups: blob_fixups_user_type = {
-    'vendor/lib/hw/camera.msm8998.so': blob_fixup()
+    'vendor/lib/hw/camera.msm8998.so': _ion_legacy_blob_fixup(
+        ('ioctl',),
+        blob_fixup()
         .binary_regex_replace(b'service.bootanim.exit', b'service.bootanim.zzzz')
         .binary_regex_replace(b'\xc1\x68\xd0\xe9\x0d\x20\xcd\xe9\x03\x20', b'\xc1\x68\xd0\xe9\x12\x20\xcd\xe9\x03\x20')
         .binary_regex_replace(b'\xdb\xf8\x00\x10\x08\x9a\x49\x6b\xc6\xe9\x04\x21', b'\xdb\xf8\x00\x10\x08\x9a\x89\x6c\xc6\xe9\x04\x21')
         .remove_needed('android.hidl.base@1.0.so')
         .remove_needed('libminikin.so')
         .replace_needed('android.frameworks.displayservice@1.0.so', 'lineage.frameworks.displayservice@1.0.so'),
+    ),
     (
         'vendor/lib/lib_lowlight.so',
         'vendor/lib/libSonyIMX386PdafLibrary.so',
@@ -169,8 +223,40 @@ blob_fixups: blob_fixups_user_type = {
     (
         'vendor/lib/libQSEEComAPI.so',
         'vendor/lib64/libQSEEComAPI.so',
+        'vendor/lib/libacdbloader.so',
+        'vendor/lib/libfastcvopt.so',
+        'vendor/lib64/lib-imsvtcore.so',
     ): blob_fixup()
         .replace_needed('libion.so', 'libion_dmaheap.so'),
+    ('vendor/lib/libgsl.so', 'vendor/lib64/libgsl.so'): _ion_legacy_blob_fixup(
+        ('open', '__open_2', 'ioctl'),
+        blob_fixup().replace_needed('libion.so', 'libion_dmaheap.so'),
+        add_needed=False,
+    ),
+    (
+        'vendor/lib/libgpustats.so',
+        'vendor/lib64/libgpustats.so',
+        'vendor/lib/libvpplibrary.so',
+        'vendor/lib/libjpegdmahw.so',
+        'vendor/lib/libjpegehw.so',
+        'vendor/lib/libmmjpeg.so',
+    ): _ion_legacy_blob_fixup(('__open_2', 'ioctl')),
+    (
+        'vendor/lib/libmmcamera2_iface_modules.so',
+        'vendor/lib/libmmcamera2_imglib_modules.so',
+        'vendor/lib/libmmcamera2_pp_buf_mgr.so',
+        'vendor/lib/libmmjpeg_interface.so',
+    ): _ion_legacy_blob_fixup(('__open_2', 'ioctl'), clear_ver=False),
+    (
+        'vendor/lib/libmmqjpeg_codec.so',
+        'vendor/lib/libmmqjpegdma.so',
+    ): _ion_legacy_blob_fixup(('open', '__open_2', 'ioctl')),
+    (
+        'vendor/lib/libmm-qcamera.so',
+        'vendor/lib/libmmcamera_imglib.so',
+    ): _ion_legacy_blob_fixup(('open', '__open_2', 'ioctl'), clear_ver=False),
+    'vendor/lib/libhal_dbg.so': _ion_legacy_blob_fixup(('open', '__open_2')),
+    'vendor/lib/libmmcamera_dbg.so': _ion_legacy_blob_fixup(('open',), clear_ver=False),
     'vendor/lib64/libqmiservices-v37.so': blob_fixup()
         .fix_soname(),
     (
