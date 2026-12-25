@@ -128,6 +128,16 @@ genfscon sysfs /devices/platform/soc@0/c17a000.i2c/i2c-12/12-0028/wakeup        
 # Thermal
 genfscon sysfs /devices/virtual/powercap                                                                                                     u:object_r:sysfs_thermal:s0
 genfscon sysfs /class/powercap                                                                                                               u:object_r:sysfs_thermal:s0
+# UFS
+genfscon sysfs /devices/platform/soc@0/1da4000.ufshc/host0/target0:0:0/0:0:0:0/block/sda/queue/scheduler                                      u:object_r:sysfs_mmc_host:s0
+genfscon sysfs /devices/platform/soc@0/1da4000.ufshc/host0/target0:0:0/0:0:0:1/block/sdb/queue/scheduler                                      u:object_r:sysfs_mmc_host:s0
+genfscon sysfs /devices/platform/soc@0/1da4000.ufshc/host0/target0:0:0/0:0:0:2/block/sdc/queue/scheduler                                      u:object_r:sysfs_mmc_host:s0
+genfscon sysfs /devices/platform/soc@0/1da4000.ufshc/host0/target0:0:0/0:0:0:2/block/sdd/queue/scheduler                                      u:object_r:sysfs_mmc_host:s0
+genfscon sysfs /devices/platform/soc@0/1da4000.ufshc/host0/target0:0:0/0:0:0:3/block/sdc/queue/scheduler                                      u:object_r:sysfs_mmc_host:s0
+genfscon sysfs /devices/platform/soc@0/1da4000.ufshc/host0/target0:0:0/0:0:0:3/block/sdd/queue/scheduler                                      u:object_r:sysfs_mmc_host:s0
+genfscon sysfs /devices/platform/soc@0/1da4000.ufshc/host0/target0:0:0/0:0:0:4/block/sde/queue/scheduler                                      u:object_r:sysfs_mmc_host:s0
+genfscon sysfs /devices/platform/soc@0/1da4000.ufshc/host0/target0:0:0/0:0:0:5/block/sdf/queue/scheduler                                      u:object_r:sysfs_mmc_host:s0
+
 
 # Mainline soc@0 MSM8998 sysfs contexts
 genfscon sysfs /devices/platform/soc@0/1da4000.ufshc/host0/target0:0:0/0:0:0:0/block/sda/mq/0/nr_tags                                       u:object_r:sysfs_mmc_host:s0
