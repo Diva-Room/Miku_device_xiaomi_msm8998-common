@@ -1,0 +1,36 @@
+init_daemon_domain(diag-router)
+hal_server_domain(diag-router, vendor_hal_diaghal)
+hal_client_domain(diag-router, hal_allocator)
+binder_call(vendor_hal_diaghal_client, vendor_hal_diaghal_server)
+binder_call(vendor_hal_diaghal_server, vendor_hal_diaghal_client)
+binder_use(diag-router)
+hal_attribute_service(vendor_hal_diaghal, vendor_hal_diaghal_service)
+allow diag-router functionfs:dir r_dir_perms;
+allow diag-router functionfs:file rw_file_perms;
+allowxperm diag-router functionfs:file ioctl FUNCTIONFS_ENDPOINT_DESC;
+allow diag-router self:qipcrtr_socket create_socket_perms_no_ioctl;
+allow diag-router self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
+allow {
+    adpl
+    cnd
+    hal_audio_default
+    hal_camera_default
+    hal_drm_widevine
+    hal_gnss_qti
+    hal_graphics_composer_default
+    hal_imsrtp
+    hal_rcsservice
+    hal_sensors_default
+    ims
+    location
+    mediacodec
+    netmgrd
+    port-bridge
+    rild
+    sensors
+    tee
+    thermal-engine
+    time_daemon
+    vendor_dpmd_vndr
+    wcnss_service
+} diag-router:unix_stream_socket connectto;
