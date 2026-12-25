@@ -61,7 +61,7 @@
     {
       "Name": "CPULittleClusterDownRateLimitUs",
       "Paths": [
-        "/sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us"
+        "/sys/devices/system/cpu/cpufreq/policy0/schedutil/rate_limit_us"
       ],
       "Values": [
         "5000",
@@ -74,7 +74,7 @@
     {
       "Name": "CPUBigClusterDownRateLimitUs",
       "Paths": [
-        "/sys/devices/system/cpu/cpufreq/policy4/schedutil/down_rate_limit_us"
+        "/sys/devices/system/cpu/cpufreq/policy4/schedutil/rate_limit_us"
       ],
       "Values": [
         "20000",
@@ -166,8 +166,8 @@
         "/dev/cpuctl/nnapi-hal/cpu.uclamp.min"
       ],
       "Values": [
-          "0",
-          "80"
+        "0",
+        "80"
       ],
       "DefaultIndex": 0,
       "ResetOnInit": true
@@ -205,7 +205,7 @@
         "342000000",
         "414000000",
         "515000000",
-        "710000000"
+        "710000097"
       ],
       "ResetOnInit": true
     },
@@ -277,49 +277,6 @@
       "ResetOnInit": true
     },
     {
-      "Name": "CPUBWHystTriggerCount",
-      "Paths": [
-        "/sys/class/devfreq/soc:qcom,cpu-cpu-ddr-bw/bw_hwmon/hyst_trigger_count"
-      ],
-      "Values": [
-        "0",
-        "3"
-      ]
-    },
-    {
-      "Name": "CPUBWHistMemory",
-      "Paths": [
-        "/sys/class/devfreq/soc:qcom,cpu-cpu-ddr-bw/bw_hwmon/hist_memory"
-      ],
-      "Values": [
-        "0",
-        "20"
-      ]
-    },
-    {
-      "Name": "CPUBWHystLength",
-      "Paths": [
-        "/sys/class/devfreq/soc:qcom,cpu-cpu-ddr-bw/bw_hwmon/hyst_length"
-      ],
-      "Values": [
-        "0",
-        "10"
-      ]
-    },
-    {
-      "Name": "CPUBWMinFreq",
-      "Paths": [
-        "/sys/class/devfreq/soc:qcom,cpu-cpu-ddr-bw/min_freq"
-      ],
-      "Values": [
-        "13763",
-        "5195",
-        "1525",
-        "762"
-      ],
-      "ResetOnInit": true
-    },
-    {
       "Name": "PowerHALMainState",
       "Paths": [
         "vendor.powerhal.state"
@@ -358,10 +315,34 @@
         "/proc/touchpanel/double_tap_enable"
       ],
       "Values": [
-          "0",
-          "1"
+        "0",
+        "1"
       ],
       "DefaultIndex": 0
+    },
+    {
+      "Name": "SURFACEFLINGER",
+      "Paths": [
+        "<AdpfConfig>:SURFACEFLINGER"
+      ],
+      "Values": [
+        "ADPF_SF"
+      ],
+      "DefaultIndex": 0,
+      "ResetOnInit": false,
+      "Type": "Event"
+    },
+    {
+      "Name": "SYSUI",
+      "Paths": [
+        "<AdpfConfig>:SYSUI"
+      ],
+      "Values": [
+        "ADPF_SYSUI"
+      ],
+      "DefaultIndex": 0,
+      "ResetOnInit": false,
+      "Type": "Event"
     }
   ],
   "Actions": [
@@ -426,30 +407,6 @@
       "Value": "30"
     },
     {
-      "PowerHint": "INTERACTION",
-      "Node": "CPUBWHystTriggerCount",
-      "Duration": 58,
-      "Value": "0"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "CPUBWHystLength",
-      "Duration": 58,
-      "Value": "0"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "CPUBWHistMemory",
-      "Duration": 58,
-      "Value": "0"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "CPUBWMinFreq",
-      "Duration": 58,
-      "Value": "5195"
-    },
-    {
       "PowerHint": "LAUNCH",
       "Node": "CPUBigClusterMaxFreq",
       "Duration": 1000,
@@ -508,30 +465,6 @@
       "Node": "UclampBgMax",
       "Duration": 5000,
       "Value": "30"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "CPUBWHystTriggerCount",
-      "Duration": 1000,
-      "Value": "0"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "CPUBWHystLength",
-      "Duration": 1000,
-      "Value": "0"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "CPUBWHistMemory",
-      "Duration": 1000,
-      "Value": "0"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "CPUBWMinFreq",
-      "Duration": 1000,
-      "Value": "13763"
     },
     {
       "PowerHint": "LAUNCH",
@@ -595,15 +528,9 @@
     },
     {
       "PowerHint": "GAME_LOADING",
-      "Node": "CPUBWMinFreq",
-      "Duration": 8000,
-      "Value": "13763"
-    },
-    {
-      "PowerHint": "GAME_LOADING",
       "Node": "GPUMaxFreq",
       "Duration": 8000,
-      "Value": "710000000"
+      "Value": "710000097"
     },
     {
       "PowerHint": "CAMERA_LAUNCH",
@@ -669,7 +596,7 @@
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "GPUMaxFreq",
       "Duration": 0,
-      "Value": "710000000"
+      "Value": "710000097"
     },
     {
       "PowerHint": "ML_ACC",
@@ -740,7 +667,7 @@
       "PowerHint": "FIXED_PERFORMANCE",
       "Node": "GPUMaxFreq",
       "Duration": 0,
-      "Value": "710000000"
+      "Value": "710000097"
     },
     {
       "PowerHint": "FIXED_PERFORMANCE",
@@ -831,6 +758,146 @@
       "Node": "DoubleTapToWakeEnable",
       "Duration": 0,
       "Value": "1"
+    }
+  ],
+  "AdpfConfig": [
+    {
+      "Name": "ADPF_DEFAULT",
+      "PID_On": true,
+      "PID_Po": 5.0,
+      "PID_Pu": 3.0,
+      "PID_I": 0.001,
+      "PID_I_Init": 200,
+      "PID_I_High": 512,
+      "PID_I_Low": -120,
+      "PID_Do": 500.0,
+      "PID_Du": 0.0,
+      "SamplingWindow_P": 1,
+      "SamplingWindow_I": 0,
+      "SamplingWindow_D": 1,
+      "UclampMin_On": true,
+      "UclampMin_Init": 180,
+      "UclampMin_LoadUp": 680,
+      "UclampMin_LoadReset": 380,
+      "UclampMin_High": 820,
+      "UclampMin_Low": 0,
+      "ReportingRateLimitNs": 16666666,
+      "TargetTimeFactor": 1.0,
+      "StaleTimeFactor": 10.0,
+      "GpuBoost": false,
+      "HeuristicBoost_On": true,
+      "HBoostModerateJankThreshold": 2,
+      "HBoostOffMaxAvgDurRatio": 4.0,
+      "HBoostSevereJankPidPu": 0.5,
+      "HBoostSevereJankThreshold": 4,
+      "HBoostUclampMinCeilingRange": [
+        768,
+        1024
+      ],
+      "HBoostUclampMinFloorRange": [
+        256,
+        560
+      ],
+      "JankCheckTimeFactor": 1.2,
+      "LowFrameRateThreshold": 25,
+      "MaxRecordsNum": 50,
+      "HeuristicRampup": true,
+      "DefaultRampupMult": 1,
+      "HighRampupMult": 4,
+      "UclampMax_EfficientBase": 445,
+      "UclampMax_EfficientOffset": 100
+    },
+    {
+      "Name": "ADPF_SF",
+      "PID_On": true,
+      "PID_Po": 5.0,
+      "PID_Pu": 3.0,
+      "PID_I": 0.001,
+      "PID_I_Init": 200,
+      "PID_I_High": 512,
+      "PID_I_Low": -120,
+      "PID_Do": 500.0,
+      "PID_Du": 0.0,
+      "SamplingWindow_P": 1,
+      "SamplingWindow_I": 0,
+      "SamplingWindow_D": 1,
+      "UclampMin_On": true,
+      "UclampMin_Init": 580,
+      "UclampMin_LoadUp": 700,
+      "UclampMin_LoadReset": 580,
+      "UclampMin_High": 900,
+      "UclampMin_Low": 580,
+      "ReportingRateLimitNs": 16666666,
+      "TargetTimeFactor": 1.0,
+      "StaleTimeFactor": 10.0,
+      "GpuBoost": false,
+      "HeuristicBoost_On": true,
+      "HBoostModerateJankThreshold": 2,
+      "HBoostOffMaxAvgDurRatio": 4.0,
+      "HBoostSevereJankPidPu": 0.5,
+      "HBoostSevereJankThreshold": 4,
+      "HBoostUclampMinCeilingRange": [
+        820,
+        1024
+      ],
+      "HBoostUclampMinFloorRange": [
+        580,
+        680
+      ],
+      "JankCheckTimeFactor": 1.2,
+      "LowFrameRateThreshold": 25,
+      "MaxRecordsNum": 50,
+      "HeuristicRampup": true,
+      "DefaultRampupMult": 1,
+      "HighRampupMult": 4,
+      "UclampMax_EfficientBase": 445,
+      "UclampMax_EfficientOffset": 100
+    },
+    {
+      "Name": "ADPF_SYSUI",
+      "PID_On": true,
+      "PID_Po": 5.0,
+      "PID_Pu": 3.0,
+      "PID_I": 0.001,
+      "PID_I_Init": 200,
+      "PID_I_High": 512,
+      "PID_I_Low": -120,
+      "PID_Do": 500.0,
+      "PID_Du": 0.0,
+      "SamplingWindow_P": 1,
+      "SamplingWindow_I": 0,
+      "SamplingWindow_D": 1,
+      "UclampMin_On": true,
+      "UclampMin_Init": 580,
+      "UclampMin_LoadUp": 768,
+      "UclampMin_LoadReset": 560,
+      "UclampMin_High": 900,
+      "UclampMin_Low": 0,
+      "ReportingRateLimitNs": 16666666,
+      "TargetTimeFactor": 1.0,
+      "StaleTimeFactor": 10.0,
+      "GpuBoost": false,
+      "HeuristicBoost_On": true,
+      "HBoostModerateJankThreshold": 2,
+      "HBoostOffMaxAvgDurRatio": 4.0,
+      "HBoostSevereJankPidPu": 0.5,
+      "HBoostSevereJankThreshold": 4,
+      "HBoostUclampMinCeilingRange": [
+        820,
+        1024
+      ],
+      "HBoostUclampMinFloorRange": [
+        320,
+        580
+      ],
+      "JankCheckTimeFactor": 1.2,
+      "LowFrameRateThreshold": 25,
+      "MaxRecordsNum": 50,
+      "HeuristicRampup": true,
+      "DefaultRampupMult": 1,
+      "HighRampupMult": 4,
+      "UclampMax_EfficientBase": 445,
+      "UclampMax_EfficientOffset": 100
     }
   ]
 }
