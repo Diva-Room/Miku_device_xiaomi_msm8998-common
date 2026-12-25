@@ -111,7 +111,7 @@ BOARD_VENDOR_KERNEL_MODULES_LOAD := \
     platform_dlkm.ko \
     machine_dlkm.ko
 
-BOARD_KERNEL_CMDLINE := androidboot.console=ttyMSM0 androidboot.hardware=qcom
+BOARD_KERNEL_CMDLINE := androidboot.console=ttyMSM0 androidboot.hardware=qcom androidboot.usbcontroller=a800000.usb
 BOARD_KERNEL_CMDLINE += androidboot.boot_devices=soc@0/1da4000.ufshc
 BOARD_KERNEL_CMDLINE += msm_rtb.filter=0x37 ehci-hcd.park=3
 BOARD_KERNEL_CMDLINE += service_locator.enable=1

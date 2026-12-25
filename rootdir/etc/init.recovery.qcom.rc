@@ -4,4 +4,4 @@ on fs
 
 on init
     setprop sys.usb.configfs 1
-    setprop sys.usb.controller "a800000.dwc3"
+    setprop sys.usb.controller "a800000.usb"
