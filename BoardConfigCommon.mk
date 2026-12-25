@@ -46,7 +46,7 @@ TARGET_KERNEL_CONFIG := gki_defconfig vendor/qcom_gki.config vendor/msm8998.conf
 TARGET_KERNEL_CLANG_COMPILE := true
 TARGET_KERNEL_SOURCE := kernel/xiaomi/wayne
 TARGET_KERNEL_VERSION := 7.3
-TARGET_WITH_KERNEL_SU := true
+TARGET_WITH_KERNEL_SU := false
 
 BOARD_VENDOR_KERNEL_MODULES_LOAD := \
     zsmalloc.ko \
