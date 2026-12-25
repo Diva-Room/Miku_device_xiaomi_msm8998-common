@@ -312,13 +312,14 @@
     {
       "Name": "DoubleTapToWakeEnable",
       "Paths": [
-        "/proc/touchpanel/double_tap_enable"
+        "/sys/touchpanel/double_tap"
       ],
       "Values": [
         "0",
         "1"
       ],
-      "DefaultIndex": 0
+      "DefaultIndex": 0,
+      "ResetOnInit": true
     },
     {
       "Name": "SURFACEFLINGER",

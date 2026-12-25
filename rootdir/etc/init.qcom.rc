@@ -144,8 +144,10 @@ on boot
     # Touchscreen
     chown system system /proc/touchpanel/capacitive_keys_enable
     chown system system /proc/touchpanel/reversed_keys_enable
+    chown system system /sys/touchpanel/double_tap
     chmod 0660 /proc/touchpanel/capacitive_keys_enable
     chmod 0660 /proc/touchpanel/reversed_keys_enable
+    chmod 0660 /sys/touchpanel/double_tap
 
     # To prevent out of order acknowledgements from making
     # connection tracking to treat them as not belonging to
