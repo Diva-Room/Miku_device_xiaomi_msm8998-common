@@ -120,15 +120,6 @@ on early-boot
     # set RLIMIT_MEMLOCK to 64MB
     setrlimit 8 67108864 67108864
 
-    # SSR setup
-    write /sys/bus/msm_subsys/devices/subsys0/restart_level "related"
-    write /sys/bus/msm_subsys/devices/subsys1/restart_level "related"
-    write /sys/bus/msm_subsys/devices/subsys2/restart_level "related"
-    write /sys/bus/msm_subsys/devices/subsys3/restart_level "related"
-    write /sys/bus/msm_subsys/devices/subsys4/restart_level "related"
-    write /sys/bus/msm_subsys/devices/subsys5/restart_level "related"
-    write /sys/bus/msm_subsys/devices/subsys6/restart_level "related"
-
 on boot
     chown bluetooth net_bt /sys/class/rfkill/rfkill0/device/extldo
     chown bluetooth net_bt /sys/class/rfkill/rfkill0/state
