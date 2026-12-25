@@ -193,28 +193,27 @@ PRODUCT_PACKAGES += \
     android.hardware.gatekeeper@1.0-impl \
     android.hardware.gatekeeper@1.0-service
 
+# Fwk detect
+PRODUCT_PACKAGES += \
+    libqti_vndfwk_detect \
+    libqti_vndfwk_detect_vendor \
+    libvndfwk_detect_jni.qti \
+    libvndfwk_detect_jni.qti.vendor
+
 # GNSS
 PRODUCT_PACKAGES += \
-    android.hardware.gnss@2.1-impl-qti \
-    android.hardware.gnss@2.1-service-qti \
-    gnss@2.0-base.policy \
-    gnss@2.0-xtra-daemon.policy \
-    gnss@2.0-xtwifi-client.policy \
-    libbatching \
-    libgeofencing \
-    libgnss \
-    libgnsspps \
-    libgps.utils \
-    liblocation_api \
-    libloc_core \
-    libloc_socket \
-    libsynergy_loc_api
+    android.frameworks.location.altitude-V2-ndk.vendor \
+    android.hardware.gnss-V7-ndk.vendor \
+    android.hardware.health-V1-ndk.vendor \
+    android.hardware.wifi.hostapd-V2-ndk.vendor \
+    android.hardware.wifi.supplicant-V3-ndk.vendor \
+    libcld80211 \
+    libwifi-hal-ctrl
 
-# GNSS configs
-PRODUCT_PACKAGES += \
-    flp.conf \
-    gnss_antenna_info.conf \
-    gps.conf
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/gps/flp.conf:$(TARGET_COPY_OUT_VENDOR)/etc/flp.conf \
+    $(LOCAL_PATH)/configs/gps/gnss_antenna_info.conf:$(TARGET_COPY_OUT_VENDOR)/etc/gnss_antenna_info.conf \
+    $(LOCAL_PATH)/configs/gps/gps.conf:$(TARGET_COPY_OUT_VENDOR)/etc/gps.conf
 
 # Health
 PRODUCT_PACKAGES += \

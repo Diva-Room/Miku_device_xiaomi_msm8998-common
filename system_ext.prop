@@ -7,6 +7,7 @@ dalvik.vm.dex2oat64.enabled=true
 
 # DPM
 persist.vendor.dpm.feature=11
+persist.vendor.dpm.vndr.feature=11
 
 # DRM
 drm.service.enabled=true

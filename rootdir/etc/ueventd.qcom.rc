@@ -31,7 +31,6 @@
 firmware_directories /vendor/firmware_mnt/image/
 
 # The DIAG device node is not world writable/readable
-/dev/diag                 0660   system     oem_2901
 
 /dev/wlan                 0660   wifi       wifi
 /dev/kgsl-3d0             0666   system     system
@@ -123,6 +122,7 @@ firmware_directories /vendor/firmware_mnt/image/
 
 # SSR devices
 /dev/subsys_*             0640   system     system
+/dev/remoteproc*          0660   system     system
 
 # Ramdump devices
 /dev/ramdump*             0640   system     system

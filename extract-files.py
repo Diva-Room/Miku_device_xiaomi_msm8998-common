@@ -8,6 +8,10 @@ import extract_utils.tools
 
 extract_utils.tools.DEFAULT_PATCHELF_VERSION = '0_17_2'
 
+from extract_utils.main import (
+    ExtractUtils,
+    ExtractUtilsModule,
+)
 from extract_utils.fixups_blob import (
     blob_fixup,
     blob_fixups_user_type,
@@ -16,10 +20,6 @@ from extract_utils.fixups_lib import (
     lib_fixup_remove,
     lib_fixups,
     lib_fixups_user_type,
-)
-from extract_utils.main import (
-    ExtractUtils,
-    ExtractUtilsModule,
 )
 
 namespace_imports = [
@@ -33,17 +33,29 @@ namespace_imports = [
     'vendor/qcom/opensource/display',
 ]
 
+
+def lib_fixup_proto_lite(lib: str, partition: str, *args, **kwargs):
+    return 'libprotobuf-cpp-lite' if partition == 'vendor' else lib
+
+
 def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
     return f'{lib}_{partition}' if partition == 'vendor' else None
+
 
 lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
     (
         'com.qualcomm.qti.dpm.api@1.0',
         'dirac_resource.so',
-        'vendor.qti.imsrtpservice@3.0',
-        'vendor.qti.hardware.alarm@1.0',
+        'vendor.qti.hardware.data.connection@1.0',
+        'vendor.qti.hardware.data.connection@1.1',
+        'vendor.qti.diaghal-V1-ndk',
+        'vendor.qti.hardware.dpmaidlservice-V1-ndk',
     ): lib_fixup_vendor_suffix,
+    (
+        'libprotobuf-cpp-lite-6.33.5',
+        'libprotobuf-cpp-lite-6.33.5-absl20260526',
+    ): lib_fixup_proto_lite,
     (
         'android.hardware.radio.c_shim@1.0',
         'android.hardware.radio.c_shim@1.1',
@@ -51,13 +63,32 @@ lib_fixups: lib_fixups_user_type = {
     ): lib_fixup_remove,
 }
 
+
+def _strip_diag_coresight(ctx, file, file_path: str, *args, **kwargs):
+    with open(file_path, 'r') as f:
+        data = f.read()
+    idx = data.find('\non boot\n')
+    if idx != -1:
+        data = data[:idx] + '\n'
+    with open(file_path, 'w') as f:
+        f.write(data)
+
+
+def _sanitize_izat_groups(ctx, file, file_path: str, *args, **kwargs):
+    invalid = {'qwes', 'vendor_ssgtzd', 'leprop', 'can', 'plugdev', 'vnw', 'powermgr', 'locclient'}
+    out = []
+    with open(file_path, 'r') as f:
+        for ln in f:
+            if ln.startswith('PROCESS_GROUPS='):
+                grps = [g for g in ln.strip().split('=', 1)[1].split() if g not in invalid]
+                out.append('PROCESS_GROUPS=' + ' '.join(grps) + '\n')
+            else:
+                out.append(ln)
+    with open(file_path, 'w') as f:
+        f.writelines(out)
+
+
 blob_fixups: blob_fixups_user_type = {
-    'vendor/etc/seccomp_policy/imsrtp.policy': blob_fixup()
-        .regex_replace('socket: 1\n', '')
-        .regex_replace('\nsigreturn: 1', ''),
-    'vendor/etc/izat.conf': blob_fixup()
-        .patch_file('gps/0001-gps-izat-Disable-slim_daemon.patch')
-        .regex_replace('PROCESS_GROUPS=gps wifi inet oem_2901 vendor_ssgtzd', 'PROCESS_GROUPS=gps wifi inet oem_2901'),
     'vendor/lib/hw/camera.msm8998.so': blob_fixup()
         .binary_regex_replace(b'service.bootanim.exit', b'service.bootanim.zzzz')
         .binary_regex_replace(b'\xc1\x68\xd0\xe9\x0d\x20\xcd\xe9\x03\x20', b'\xc1\x68\xd0\xe9\x12\x20\xcd\xe9\x03\x20')
@@ -66,17 +97,17 @@ blob_fixups: blob_fixups_user_type = {
         .remove_needed('libminikin.so')
         .replace_needed('android.frameworks.displayservice@1.0.so', 'lineage.frameworks.displayservice@1.0.so'),
     (
-     'vendor/lib/lib_lowlight.so',
-     'vendor/lib/libSonyIMX386PdafLibrary.so',
-     'vendor/lib/libXMFD_AgeGender.so',
-     'vendor/lib/libarcsoft_beautyshot.so',
-     'vendor/lib/libarcsoft_beautyshot_image_algorithm.so',
-     'vendor/lib/libarcsoft_beautyshot_video_algorithm.so',
-     'vendor/lib/libarcsoft_dualcam_optical_zoom.so',
-     'vendor/lib/libarcsoft_dualcam_optical_zoom_control.so',
-     'vendor/lib/libarcsoft_dualcam_refocus.so',
-     'vendor/lib/libmorpho_easy_hdr.so',
-     'vendor/lib/libmorpho_hdr_checker.so',
+        'vendor/lib/lib_lowlight.so',
+        'vendor/lib/libSonyIMX386PdafLibrary.so',
+        'vendor/lib/libXMFD_AgeGender.so',
+        'vendor/lib/libarcsoft_beautyshot.so',
+        'vendor/lib/libarcsoft_beautyshot_image_algorithm.so',
+        'vendor/lib/libarcsoft_beautyshot_video_algorithm.so',
+        'vendor/lib/libarcsoft_dualcam_optical_zoom.so',
+        'vendor/lib/libarcsoft_dualcam_optical_zoom_control.so',
+        'vendor/lib/libarcsoft_dualcam_refocus.so',
+        'vendor/lib/libmorpho_easy_hdr.so',
+        'vendor/lib/libmorpho_hdr_checker.so',
     ): blob_fixup()
         .replace_needed('libstdc++.so', 'libstdc++_vendor.so'),
     'vendor/lib/lib_lowlight_dxo.so': blob_fixup()
@@ -108,9 +139,9 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('liblog.so')
         .replace_needed('libstdc++.so', 'libstdc++_vendor.so'),
     (
-     'vendor/lib/libmmcamera_pdaf.so',
-     'vendor/lib/libmmcamera_pdafcamif.so',
-     'vendor/lib/libmmcamera_tintless_bg_pca_algo.so',
+        'vendor/lib/libmmcamera_pdaf.so',
+        'vendor/lib/libmmcamera_pdafcamif.so',
+        'vendor/lib/libmmcamera_tintless_bg_pca_algo.so',
     ): blob_fixup()
         .add_needed('liblog.so'),
     'vendor/lib/libmmcamera2_sensor_modules.so': blob_fixup()
@@ -127,8 +158,7 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('android.hardware.radio.config@1.0.so', 'android.hardware.radio.c_shim@1.0.so')
         .replace_needed('android.hardware.radio.config@1.1.so', 'android.hardware.radio.c_shim@1.1.so')
         .replace_needed('android.hardware.radio.config@1.2.so', 'android.hardware.radio.c_shim@1.2.so'),
-    'vendor/lib64/hw/vendor.qti.hardware.soter@1.0-impl.so': blob_fixup()
-        .remove_needed('libhidltransport.so')
+    'vendor/lib64/hw/vendor.qti.hardware.soter-impl.so': blob_fixup()
         .remove_needed('libhwbinder.so'),
     'system_ext/app/QtiTelephonyService/QtiTelephonyService.apk': blob_fixup()
         .apktool_patch('blob-patches/QtiTelephonyService'),
@@ -136,6 +166,40 @@ blob_fixups: blob_fixups_user_type = {
         .apktool_patch('blob-patches/ims'),
     'system_ext/priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk': blob_fixup()
         .apktool_patch('blob-patches/qcrilmsgtunnel'),
+    'vendor/lib64/libqmiservices-v37.so': blob_fixup()
+        .fix_soname(),
+    (
+        'vendor/bin/adpl',
+        'vendor/bin/cnd',
+        'vendor/bin/vendor.dpmd',
+        'vendor/lib64/libcne.so',
+        'vendor/lib64/libwms.so',
+        'vendor/lib64/vendor.libdpmframework.so',
+    ): blob_fixup()
+        .replace_needed('libqmiservices.so', 'libqmiservices-v37.so'),
+    (
+        'vendor/lib64/libqmi.so',
+        'vendor/lib64/libqmi_client_helper.so',
+        'vendor/lib64/libqmi_client_qmux.so',
+        'vendor/lib64/libqmi_legacy.so',
+    ): blob_fixup()
+        .remove_needed('libqmiservices.so'),
+    ('vendor/lib64/libwqe.so', 'vendor/bin/lowi-server'): blob_fixup()
+        .replace_needed(
+            'libprotobuf-cpp-lite-6.33.5.so',
+            'libprotobuf-cpp-lite-6.33.5-absl20260526.so',
+        ),
+    'vendor/etc/init/cnd.rc': blob_fixup()
+        .regex_replace(' oem_2912', ''),
+    'vendor/etc/init/vendor.qti.diag.rc': blob_fixup()
+        .call(_strip_diag_coresight),
+    (
+        'vendor/etc/init/android.hardware.gnss-aidl-service-qti.rc',
+        'vendor/etc/init/xtwifi-client.rc',
+    ): blob_fixup()
+        .regex_replace(' vendor_ssgtzd', ''),
+    'vendor/etc/izat_process.conf': blob_fixup()
+        .call(_sanitize_izat_groups),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
