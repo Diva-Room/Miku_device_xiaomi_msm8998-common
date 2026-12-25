@@ -17,9 +17,6 @@ ubwc.no.compression                                           u:object_r:camera_
 vidc.enc.dcvs.extra-buff-count                                u:object_r:camera_prop:s0
 video.disable.ubwc                                            u:object_r:camera_prop:s0
 
-# cnss-daemon
-persist.vendor.wigig.npt.enable                               u:object_r:cnss_prop:s0
-
 # Dolby
 persist.vendor.dolby.loglevel                                 u:object_r:vendor_dolby_loglevel_prop:s0
 
@@ -30,8 +27,6 @@ persist.vendor.sys.fp.                                        u:object_r:vendor_
 ro.boot.fp.pnstatus                                           u:object_r:vendor_fp_prop:s0
 ro.boot.fpsensor                                              u:object_r:vendor_fp_prop:s0
 
-# Iwlan
-persist.vendor.iwlan.logging.logcat                           u:object_r:vendor_cnd_vendor_prop:s0
 
 # Mlipay
 persist.vendor.sys.pay.ifaa                                   u:object_r:vendor_tee_listener_prop:s0
