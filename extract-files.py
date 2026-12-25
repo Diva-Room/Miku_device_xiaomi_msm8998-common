@@ -302,6 +302,8 @@ blob_fixups: blob_fixups_user_type = {
         .call(_sanitize_izat_groups),
     'system_ext/lib64/lib-imsvideocodec.so': blob_fixup()
         .add_needed('libgui_shim.so'),
+    'vendor/lib64/hw/keystore.msm8998.so': blob_fixup()
+        .replace_needed('libcrypto.so', 'libcrypto-v33.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
