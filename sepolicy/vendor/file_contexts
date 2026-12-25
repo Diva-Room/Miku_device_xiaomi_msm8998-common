@@ -47,6 +47,7 @@
 
 # Bluetooth
 /dev/rfkill                                                   u:object_r:rfkill_device:s0
+/vendor/bin/bt_bdaddr                                         u:object_r:vendor_bt_bdaddr_exec:s0
 
 # Thermal HAL
 /(vendor|system/vendor)/bin/hw/android\.hardware\.thermal-service\.pixel u:object_r:hal_thermal_default_exec:s0
