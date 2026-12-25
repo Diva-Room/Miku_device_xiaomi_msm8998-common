@@ -14,13 +14,17 @@ allow hal_fingerprint_default fingerprint_persist_file:file r_file_perms;
 
 allow hal_fingerprint_default self:netlink_socket create_socket_perms_no_ioctl;
 
-allow hal_fingerprint_default hal_perf_default:binder call;
-allow hal_fingerprint_default hal_perf_hwservice:hwservice_manager find;
-
 allow hal_fingerprint_default sysfs_wakeup:file rw_file_perms;
+allow hal_fingerprint_default mnt_vendor_file:dir search;
+allow hal_fingerprint_default persist_misc_file:dir search;
 
 dontaudit hal_fingerprint_default sysfs_graphics:dir search;
 dontaudit hal_fingerprint_default sysfs_leds:dir search;
+dontaudit hal_fingerprint_default sysfs_rtc:dir search;
+dontaudit hal_fingerprint_default sysfs_rtc:file r_file_perms;
+dontaudit hal_fingerprint_default sysfs_sectouch:dir search;
+dontaudit hal_fingerprint_default sysfs_sectouch:file r_file_perms;
+dontaudit hal_fingerprint_default sysfs_vadc_dev:dir search;
 
 set_prop(hal_fingerprint_default, vendor_fp_prop);
 
