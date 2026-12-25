@@ -129,7 +129,8 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     android.hardware.bluetooth-service.default \
     android.hardware.bluetooth.audio-impl \
-    audio.bluetooth.default
+    audio.bluetooth.default \
+    firmware_qca_symlink
 
 # CAFIMSAdapter
 PRODUCT_PACKAGES += \
