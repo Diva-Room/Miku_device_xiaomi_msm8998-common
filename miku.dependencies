@@ -1,7 +1,7 @@
 [
   {
-    "repository": "Miku_kernel_xiaomi_msm8998-4.19",
-    "target_path": "kernel/xiaomi/msm8998",
+    "repository": "Miku_kernel_xiaomi_wayne",
+    "target_path": "kernel/xiaomi/wayne",
     "branch": "Cinderella_v2",
     "remote": "diva"
   },

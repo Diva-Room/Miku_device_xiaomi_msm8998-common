@@ -322,6 +322,7 @@ PRODUCT_PACKAGES += \
     init.recovery.qcom.rc \
     init.target.rc \
     init.uclamp.rc \
+    modprobe_vendor \
     ueventd.qcom.rc
 
 PRODUCT_PACKAGES += \

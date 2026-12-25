@@ -42,10 +42,72 @@ BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 BOARD_KERNEL_PAGESIZE := 4096
 BOARD_RAMDISK_USE_LZ4 := true
-TARGET_KERNEL_CONFIG := vendor/msm8998-perf_defconfig vendor/xiaomi/mi8998.config
-TARGET_KERNEL_SOURCE := kernel/xiaomi/msm8998
-TARGET_KERNEL_VERSION := 4.19
+TARGET_KERNEL_CONFIG := gki_defconfig vendor/qcom_gki.config vendor/msm8998.config vendor/xiaomi/mi8998.config
+TARGET_KERNEL_SOURCE := kernel/xiaomi/wayne
+TARGET_KERNEL_VERSION := 7.3
 TARGET_WITH_KERNEL_SU := true
+
+BOARD_VENDOR_KERNEL_MODULES_LOAD := \
+    zsmalloc.ko \
+    zram.ko \
+    incrementalfs.ko \
+    pdr_interface.ko \
+    ubwc_config.ko \
+    msm_kgsl.ko \
+    msm_vidc_vmem.ko \
+    msm_vidc_3x.ko \
+    nfc.ko \
+    nq-nci.ko \
+    spk-id.ko \
+    ipa_fmwk.ko \
+    gsim.ko \
+    ipam.ko \
+    ipa_clientsm.ko \
+    rndisipam.ko \
+    ecmipam.ko \
+    ipanetm.ko \
+    rfkill.ko \
+    cfg80211.ko \
+    cnss_prealloc.ko \
+    cnss_utils.ko \
+    wlan_firmware_service.ko \
+    cnss_nl.ko \
+    icnss2.ko \
+    wlan.ko \
+    bluetooth.ko \
+    btbcm.ko \
+    btqca.ko \
+    hci_uart.ko \
+    rfcomm.ko \
+    bnep.ko \
+    hidp.ko \
+    apr_dlkm.ko \
+    wglink_dlkm.ko \
+    slim-msm-ctrl.ko \
+    slim-msm-ngd.ko \
+    q6_pdr_dlkm.ko \
+    q6_notifier_dlkm.ko \
+    adsp_loader_dlkm.ko \
+    q6_dlkm.ko \
+    native_dlkm.ko \
+    pinctrl_lpi_dlkm.ko \
+    pinctrl_wcd_dlkm.ko \
+    swr_dlkm.ko \
+    swr_ctrl_dlkm.ko \
+    wcd_core_dlkm.ko \
+    wcd9xxx_dlkm.ko \
+    wcd_cpe_dlkm.ko \
+    wcd_spi_dlkm.ko \
+    mbhc_dlkm.ko \
+    wcd9335_dlkm.ko \
+    wcd934x_dlkm.ko \
+    wsa881x_dlkm.ko \
+    stub_dlkm.ko \
+    hdmi_dlkm.ko \
+    usb_headset_dlkm.ko \
+    cpe_lsm_dlkm.ko \
+    platform_dlkm.ko \
+    machine_dlkm.ko
 
 BOARD_KERNEL_CMDLINE := androidboot.console=ttyMSM0 androidboot.hardware=qcom
 BOARD_KERNEL_CMDLINE += androidboot.boot_devices=soc/1da4000.ufshc
