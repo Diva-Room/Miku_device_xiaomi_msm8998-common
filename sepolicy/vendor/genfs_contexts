@@ -122,6 +122,7 @@ genfscon sysfs /devices/platform/fingerprint_goodix/wakeup                      
 genfscon sysfs /devices/platform/gpio-hall-sensor/wakeup                                                                                      u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/gpio-keys/wakeup                                                                                             u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc@0/c179000.i2c/i2c-11/11-0020/synaptics_force.0/wakeup                                                    u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/171c0000.slim/tasha-slim-pgd/wakeup                                                                    u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc@0/c17a000.i2c/i2c-12/12-0028/wakeup                                                                      u:object_r:sysfs_wakeup:s0
 
 # Thermal
