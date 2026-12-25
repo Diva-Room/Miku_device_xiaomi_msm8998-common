@@ -8,6 +8,9 @@
 #pragma once
 
 #include <aidl/android/hardware/biometrics/fingerprint/BnFingerprint.h>
+#include <map>
+#include <mutex>
+#include <utility>
 
 #include "FingerprintConfig.h"
 #include "LockoutTracker.h"
@@ -37,13 +40,14 @@ class Fingerprint : public BnFingerprint {
     static void notify(const fingerprint_msg_t* msg);
 
     std::shared_ptr<FingerprintConfig> mConfig;
+    std::mutex mSessionMutex;
     std::shared_ptr<Session> mSession;
-    LockoutTracker mLockoutTracker;
+    std::map<std::pair<int32_t, int32_t>, std::shared_ptr<LockoutTracker>> mTrackers;
     FingerprintSensorType mSensorType;
 
-    fingerprint_device_t* mDevice;
-    UdfpsHandlerFactory* mUdfpsHandlerFactory;
-    UdfpsHandler* mUdfpsHandler;
+    fingerprint_device_t* mDevice = nullptr;
+    UdfpsHandlerFactory* mUdfpsHandlerFactory = nullptr;
+    UdfpsHandler* mUdfpsHandler = nullptr;
 };
 
 }  // namespace aidl::android::hardware::biometrics::fingerprint

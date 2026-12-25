@@ -12,6 +12,9 @@
 #include <android/log.h>
 #include <hardware/hardware.h>
 #include <log/log.h>
+#include <condition_variable>
+#include <memory>
+#include <mutex>
 #ifndef IMPL_V2
 #include "fingerprint.h"
 #else
@@ -33,7 +36,9 @@ void onClientDeath(void* cookie);
 class Session : public BnSession {
   public:
     Session(fingerprint_device_t* device, UdfpsHandler* udfpsHandler, int userId,
-            std::shared_ptr<ISessionCallback> cb, LockoutTracker lockoutTracker);
+            std::shared_ptr<ISessionCallback> cb,
+            std::shared_ptr<LockoutTracker> lockoutTracker);
+    ~Session();
     ndk::ScopedAStatus generateChallenge() override;
     ndk::ScopedAStatus revokeChallenge(int64_t challenge) override;
     ndk::ScopedAStatus enroll(const HardwareAuthToken& hat,
@@ -71,8 +76,11 @@ class Session : public BnSession {
 
   private:
     fingerprint_device_t* mDevice;
-    LockoutTracker mLockoutTracker;
+    std::shared_ptr<LockoutTracker> mLockoutTracker;
     bool mClosed = false;
+    std::mutex mSessionMutex;
+    std::mutex mLockoutTimerMutex;
+    std::condition_variable mLockoutTimerCv;
 
     // static ndk::ScopedAStatus ErrorFilter(int32_t error);
     static Error VendorErrorFilter(int32_t error, int32_t* vendorCode);
@@ -81,7 +89,6 @@ class Session : public BnSession {
     bool checkSensorLockout();
     void clearLockout(bool clearAttemptCounter);
     void startLockoutTimer(int64_t timeout);
-    void lockoutTimerExpired();
 
     // lockout timer
     bool mIsLockoutTimerStarted = false;

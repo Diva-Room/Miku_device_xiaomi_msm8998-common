@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+#include <format>
 #include <thread>
 
 #include "Legacy2Aidl.h"
@@ -22,19 +23,38 @@ void onClientDeath(void* cookie) {
 }
 
 Session::Session(fingerprint_device_t* device, UdfpsHandler* udfpsHandler, int userId,
-                 std::shared_ptr<ISessionCallback> cb, LockoutTracker lockoutTracker)
+                 std::shared_ptr<ISessionCallback> cb,
+                 std::shared_ptr<LockoutTracker> lockoutTracker)
     : mDevice(device),
-      mLockoutTracker(lockoutTracker),
+      mLockoutTracker(std::move(lockoutTracker)),
       mUserId(userId),
       mCb(cb),
       mUdfpsHandler(udfpsHandler) {
     mDeathRecipient = AIBinder_DeathRecipient_new(onClientDeath);
 
-    auto path = std::format("/data/vendor_de/{}/fpdata/", userId);
-    mDevice->set_active_group(mDevice, mUserId, path.c_str());
+    if (mDevice) {
+        auto path = std::format("/data/vendor_de/{}/fpdata/", userId);
+        mDevice->set_active_group(mDevice, mUserId, path.c_str());
+    }
+}
+
+Session::~Session() {
+    {
+        std::lock_guard<std::mutex> lock(mLockoutTimerMutex);
+        mIsLockoutTimerAborted = true;
+    }
+    mLockoutTimerCv.notify_all();
+    if (mDeathRecipient) {
+        AIBinder_DeathRecipient_delete(mDeathRecipient);
+        mDeathRecipient = nullptr;
+    }
 }
 
 ndk::ScopedAStatus Session::generateChallenge() {
+    if (!mDevice) {
+        mCb->onError(Error::HW_UNAVAILABLE, 0);
+        return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+    }
 #ifndef IMPL_V2
     uint64_t challenge = mDevice->pre_enroll(mDevice);
     mCb->onChallengeGenerated(challenge);
@@ -47,6 +67,10 @@ ndk::ScopedAStatus Session::generateChallenge() {
 }
 
 ndk::ScopedAStatus Session::revokeChallenge(int64_t challenge) {
+    if (!mDevice) {
+        mCb->onError(Error::HW_UNAVAILABLE, 0);
+        return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+    }
     ALOGI("revokeChallenge: %ld", challenge);
 
 #ifndef IMPL_V2
@@ -61,8 +85,17 @@ ndk::ScopedAStatus Session::revokeChallenge(int64_t challenge) {
 
 ndk::ScopedAStatus Session::enroll(const HardwareAuthToken& hat,
                                    std::shared_ptr<ICancellationSignal>* out) {
-    hw_auth_token_t authToken;
-    translate(hat, authToken);
+    *out = SharedRefBase::make<CancellationSignal>(ref<Session>());
+    if (!mDevice) {
+        mCb->onError(Error::HW_UNAVAILABLE, 0);
+        return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+    }
+    hw_auth_token_t authToken{};
+    if (!translate(hat, authToken)) {
+        ALOGE("enroll: invalid HardwareAuthToken");
+        mCb->onError(Error::UNABLE_TO_PROCESS, 0);
+        return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_ARGUMENT);
+    }
 #ifndef IMPL_V2
     int error = mDevice->enroll(mDevice, &authToken, mUserId, 60);
 #else
@@ -73,13 +106,20 @@ ndk::ScopedAStatus Session::enroll(const HardwareAuthToken& hat,
         mCb->onError(Error::UNABLE_TO_PROCESS, error);
     }
 
-    *out = SharedRefBase::make<CancellationSignal>(this);
     return ndk::ScopedAStatus::ok();
 }
 
 ndk::ScopedAStatus Session::authenticate(int64_t operationId,
                                          std::shared_ptr<ICancellationSignal>* out) {
-    checkSensorLockout();
+    *out = SharedRefBase::make<CancellationSignal>(ref<Session>());
+    if (!mDevice) {
+        mCb->onError(Error::HW_UNAVAILABLE, 0);
+        return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+    }
+    if (checkSensorLockout()) {
+        ALOGW("authenticate aborted due to lockout");
+        return ndk::ScopedAStatus::ok();
+    }
 #ifndef IMPL_V2
     int error = mDevice->authenticate(mDevice, operationId, mUserId);
 #else
@@ -90,7 +130,6 @@ ndk::ScopedAStatus Session::authenticate(int64_t operationId,
         mCb->onError(Error::UNABLE_TO_PROCESS, error);
     }
 
-    *out = SharedRefBase::make<CancellationSignal>(this);
     return ndk::ScopedAStatus::ok();
 }
 
@@ -98,11 +137,15 @@ ndk::ScopedAStatus Session::detectInteraction(std::shared_ptr<ICancellationSigna
     ALOGD("Detect interaction is not supported");
     mCb->onError(Error::UNABLE_TO_PROCESS, 0 /* vendorCode */);
 
-    *out = SharedRefBase::make<CancellationSignal>(this);
+    *out = SharedRefBase::make<CancellationSignal>(ref<Session>());
     return ndk::ScopedAStatus::ok();
 }
 
 ndk::ScopedAStatus Session::enumerateEnrollments() {
+    if (!mDevice) {
+        mCb->onError(Error::HW_UNAVAILABLE, 0);
+        return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+    }
     int error = mDevice->enumerate(mDevice);
     if (error) {
         ALOGE("enumerate failed: %d", error);
@@ -112,6 +155,10 @@ ndk::ScopedAStatus Session::enumerateEnrollments() {
 }
 
 ndk::ScopedAStatus Session::removeEnrollments(const std::vector<int32_t>& enrollmentIds) {
+    if (!mDevice) {
+        mCb->onError(Error::HW_UNAVAILABLE, 0);
+        return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+    }
     ALOGI("removeEnrollments, size: %zu", enrollmentIds.size());
 
 #ifndef IMPL_V2
@@ -132,6 +179,10 @@ ndk::ScopedAStatus Session::removeEnrollments(const std::vector<int32_t>& enroll
 }
 
 ndk::ScopedAStatus Session::getAuthenticatorId() {
+    if (!mDevice) {
+        mCb->onError(Error::HW_UNAVAILABLE, 0);
+        return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+    }
     uint64_t auth_id = mDevice->get_authenticator_id(mDevice);
     ALOGI("getAuthenticatorId: %ld", auth_id);
 #ifndef IMPL_V2
@@ -141,6 +192,10 @@ ndk::ScopedAStatus Session::getAuthenticatorId() {
 }
 
 ndk::ScopedAStatus Session::invalidateAuthenticatorId() {
+    if (!mDevice) {
+        mCb->onError(Error::HW_UNAVAILABLE, 0);
+        return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+    }
 #ifndef IMPL_V2
     uint64_t auth_id = mDevice->get_authenticator_id(mDevice);
     mCb->onAuthenticatorIdInvalidated(auth_id);
@@ -152,18 +207,35 @@ ndk::ScopedAStatus Session::invalidateAuthenticatorId() {
 }
 
 ndk::ScopedAStatus Session::resetLockout(const HardwareAuthToken& hat) {
-#ifdef IMPL_V2
-    hw_auth_token_t authToken;
-    translate(hat, authToken);
+    hw_auth_token_t authToken{};
 
-    int resetResult = mDevice->reset_lockout(mDevice, &authToken);
-    if (resetResult != 0) {
-        ALOGE("Failed to reset lockout: %d", resetResult);
+    if (!translate(hat, authToken) || (hat.challenge == 0 && hat.userId == 0)) {
+        ALOGE("resetLockout: invalid HardwareAuthToken");
+        mCb->onError(Error::UNABLE_TO_PROCESS, 0);
+        return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_ARGUMENT);
     }
+
+#ifdef IMPL_V2
+    if (!mDevice || !mDevice->reset_lockout) {
+        return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+    }
+
+    int result = mDevice->reset_lockout(mDevice, &authToken);
+    if (result != 0) {
+        ALOGE("Failed to reset lockout: %d", result);
+        return ndk::ScopedAStatus::fromServiceSpecificError(result);
+    }
+#else
+    clearLockout(true);
 #endif
 
-    clearLockout(true);
-    if (mIsLockoutTimerStarted) mIsLockoutTimerAborted = true;
+    {
+        std::lock_guard<std::mutex> lock(mLockoutTimerMutex);
+        if (mIsLockoutTimerStarted) {
+            mIsLockoutTimerAborted = true;
+        }
+    }
+    mLockoutTimerCv.notify_all();
 
     return ndk::ScopedAStatus::ok();
 }
@@ -229,6 +301,9 @@ ndk::ScopedAStatus Session::setIgnoreDisplayTouches(bool /*shouldIgnore*/) {
 }
 
 ndk::ScopedAStatus Session::cancel() {
+    if (!mDevice) {
+        return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+    }
     if (mUdfpsHandler) {
         mUdfpsHandler->cancel();
     }
@@ -244,9 +319,19 @@ ndk::ScopedAStatus Session::cancel() {
 }
 
 ndk::ScopedAStatus Session::close() {
-    mClosed = true;
+    {
+        std::lock_guard<std::mutex> lock(mSessionMutex);
+        if (mClosed) {
+            return ndk::ScopedAStatus::ok();
+        }
+        mClosed = true;
+    }
+    {
+        std::lock_guard<std::mutex> lock(mLockoutTimerMutex);
+        mIsLockoutTimerAborted = true;
+    }
+    mLockoutTimerCv.notify_all();
     mCb->onSessionClosed();
-    AIBinder_DeathRecipient_delete(mDeathRecipient);
     return ndk::ScopedAStatus::ok();
 }
 
@@ -255,6 +340,7 @@ binder_status_t Session::linkToDeath(AIBinder* binder) {
 }
 
 bool Session::isClosed() {
+    std::lock_guard<std::mutex> lock(mSessionMutex);
     return mClosed;
 }
 
@@ -321,43 +407,68 @@ AcquiredInfo Session::VendorAcquiredFilter(int32_t info, int32_t* vendorCode) {
 }
 
 bool Session::checkSensorLockout() {
-    LockoutTracker::LockoutMode lockoutMode = mLockoutTracker.getMode();
+    LockoutTracker::LockoutMode lockoutMode;
+    int64_t timeLeft = 0;
+    {
+        std::lock_guard<std::mutex> lock(mLockoutTracker->mutex());
+        lockoutMode = mLockoutTracker->getMode();
+        if (lockoutMode == LockoutTracker::LockoutMode::kTimed) {
+            timeLeft = mLockoutTracker->getLockoutTimeLeft();
+        }
+    }
     if (lockoutMode == LockoutTracker::LockoutMode::kPermanent) {
         ALOGE("Fail: lockout permanent");
         mCb->onLockoutPermanent();
-        mIsLockoutTimerAborted = true;
+        {
+            std::lock_guard<std::mutex> lock(mLockoutTimerMutex);
+            mIsLockoutTimerAborted = true;
+        }
+        mLockoutTimerCv.notify_all();
         return true;
     }
     if (lockoutMode == LockoutTracker::LockoutMode::kTimed) {
-        int64_t timeLeft = mLockoutTracker.getLockoutTimeLeft();
         ALOGE("Fail: lockout timed: %ld", timeLeft);
         mCb->onLockoutTimed(timeLeft);
-        if (!mIsLockoutTimerStarted) startLockoutTimer(timeLeft);
+        startLockoutTimer(timeLeft);
         return true;
     }
     return false;
 }
 
 void Session::clearLockout(bool clearAttemptCounter) {
-    mLockoutTracker.reset(clearAttemptCounter);
+    {
+        std::lock_guard<std::mutex> lock(mLockoutTracker->mutex());
+        mLockoutTracker->reset(clearAttemptCounter);
+    }
     mCb->onLockoutCleared();
 }
 
 void Session::startLockoutTimer(int64_t timeout) {
-    std::function<void()> action = std::bind(&Session::lockoutTimerExpired, this);
-    std::thread([timeout, action]() {
-        std::this_thread::sleep_for(std::chrono::milliseconds(timeout));
-        action();
+    {
+        std::lock_guard<std::mutex> lock(mLockoutTimerMutex);
+        if (mIsLockoutTimerStarted) {
+            return;
+        }
+        mIsLockoutTimerStarted = true;
+        mIsLockoutTimerAborted = false;
+    }
+
+    std::weak_ptr<Session> weakSelf = ref<Session>();
+    std::thread([timeout, weakSelf]() {
+        if (auto self = weakSelf.lock()) {
+            std::unique_lock<std::mutex> lock(self->mLockoutTimerMutex);
+            bool aborted = self->mLockoutTimerCv.wait_for(
+                    lock, std::chrono::milliseconds(timeout),
+                    [&self]() { return self->mIsLockoutTimerAborted; });
+            self->mIsLockoutTimerStarted = false;
+            bool shouldClear = !aborted && !self->mIsLockoutTimerAborted;
+            self->mIsLockoutTimerAborted = false;
+            lock.unlock();
+            if (shouldClear && !self->isClosed()) {
+                self->clearLockout(false);
+            }
+        }
     }).detach();
-
-    mIsLockoutTimerStarted = true;
-}
-
-void Session::lockoutTimerExpired() {
-    if (!mIsLockoutTimerAborted) clearLockout(false);
-
-    mIsLockoutTimerStarted = false;
-    mIsLockoutTimerAborted = false;
 }
 
 void Session::notify(const fingerprint_msg_t* msg) {
@@ -431,13 +542,19 @@ void Session::notify(const fingerprint_msg_t* msg) {
                     mUdfpsHandler->onAuthenticationSucceeded();
                 }
                 mCb->onAuthenticationSucceeded(msg->data.authenticated.finger.fid, authToken);
-                mLockoutTracker.reset(true);
+                {
+                    std::lock_guard<std::mutex> lock(mLockoutTracker->mutex());
+                    mLockoutTracker->reset(true);
+                }
             } else {
                 if (mUdfpsHandler) {
                     mUdfpsHandler->onAuthenticationFailed();
                 }
                 mCb->onAuthenticationFailed();
-                mLockoutTracker.addFailedAttempt();
+                {
+                    std::lock_guard<std::mutex> lock(mLockoutTracker->mutex());
+                    mLockoutTracker->addFailedAttempt();
+                }
                 checkSensorLockout();
             }
         } break;
