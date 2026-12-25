@@ -1,6 +1,6 @@
 on fs
-    wait /dev/block/platform/soc/${ro.boot.bootdevice}
-    symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
+    wait /dev/block/platform/soc@0/1da4000.ufshc
+    symlink /dev/block/platform/soc@0/1da4000.ufshc /dev/block/bootdevice
 
 on init
     setprop sys.usb.configfs 1

@@ -142,7 +142,7 @@ ro.crypto.volume.contents_mode=aes-256-xts
 ro.crypto.volume.filenames_mode=aes-256-cts
 
 # FRP
-ro.frp.pst=/dev/block/platform/soc/1da4000.ufshc/by-name/frp
+ro.frp.pst=/dev/block/platform/soc@0/1da4000.ufshc/by-name/frp
 
 # FUSE passthrough
 persist.sys.fuse.passthrough.enable=true

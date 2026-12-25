@@ -29,8 +29,8 @@
 
 on init
     # QSEE rpmb listener need symlink for bootdevice
-    wait /dev/block/platform/soc/${ro.boot.bootdevice}
-    symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
+    wait /dev/block/platform/soc@0/1da4000.ufshc
+    symlink /dev/block/platform/soc@0/1da4000.ufshc /dev/block/bootdevice
 
     # Start qseecomd early as we mount system/ early
     # vold needs keymaster which needs qseecomd
@@ -64,7 +64,7 @@ on init
     write /sys/block/sda/queue/nr_requests 256
 
     # Disable UFS powersaving
-    write /sys/devices/platform/soc/1da4000.ufshc/clkgate_enable 0
+    write /sys/devices/platform/soc@0/1da4000.ufshc/clkgate_enable 0
     write /sys/module/lpm_levels/parameters/sleep_disabled Y
 
     # Bring CPUs online
@@ -168,7 +168,7 @@ on post-fs-data
 
 on property:sys.boot_completed=1
     # Enable UFS powersaving
-    write /sys/devices/platform/soc/1da4000.ufshc/clkgate_enable 1
+    write /sys/devices/platform/soc@0/1da4000.ufshc/clkgate_enable 1
     write /sys/module/lpm_levels/parameters/sleep_disabled N
 
     # Post-boot fs tuning
@@ -223,7 +223,7 @@ on charger
     mount ext4 /dev/block/bootdevice/by-name/persist /persist nosuid nodev barrier=1
 
     # Enable UFS powersaving
-    write /sys/devices/platform/soc/1da4000.ufshc/clkgate_enable 1
+    write /sys/devices/platform/soc@0/1da4000.ufshc/clkgate_enable 1
 
     start vendor.hvdcp_opti
     start vendor.thermal-engine
