@@ -46,4 +46,11 @@ do
     echo 1600 > $cpubw/bw_hwmon/idle_mbps
 done
 
+# Use mq-deadline for UFS queues
+for blk in /sys/block/sd[a-f]/queue/scheduler; do
+    if [ -w "$blk" ]; then
+        echo mq-deadline > "$blk" 2>/dev/null || true
+    fi
+done
+
 setprop vendor.post_boot.parsed 1
